@@ -1,0 +1,3190 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#08090D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>FULZZ STORE — MANAGEMENT SYSTEM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#08090D',
+            surface: '#11131A',
+            neon: '#8B5CF6',
+            neonLight: '#A78BFA',
+            electric: '#6366F1',
+            income: '#22C55E',
+            expense: '#EF4444',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-primary: #08090D;
+      --bg-secondary: #11131A;
+      --accent-primary: #8B5CF6;
+      --accent-light: #A78BFA;
+      --accent-secondary: #6366F1;
+      --glass-bg: rgba(20, 23, 34, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --glass-highlight: rgba(255, 255, 255, 0.18);
+      --text-primary: #FFFFFF;
+      --text-secondary: #A1A1AA;
+      --anim-duration: 0.32s;
+    }
+
+    body.reduced-motion {
+      --anim-duration: 0.01s;
+    }
+
+    body.compact-density .card-pad {
+      padding: 0.875rem !important;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Ambient Liquid Glass Backdrop */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.18), transparent 45%),
+                  radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.14), transparent 42%),
+                  radial-gradient(circle at 50% 85%, rgba(139, 92, 246, 0.11), transparent 50%),
+                  #08090D;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(80px);
+      opacity: 0.45;
+      transition: transform 0.8s ease;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      top: -90px;
+      left: -80px;
+      background: color-mix(in srgb, var(--accent-primary) 55%, transparent);
+    }
+
+    .orb-2 {
+      width: 280px;
+      height: 280px;
+      top: 28%;
+      right: -70px;
+      background: color-mix(in srgb, var(--accent-secondary) 45%, transparent);
+    }
+
+    .orb-3 {
+      width: 320px;
+      height: 320px;
+      bottom: 8%;
+      left: 20%;
+      background: color-mix(in srgb, var(--accent-light) 35%, transparent);
+    }
+
+    /* Liquid Glass Card & Surface */
+    .glass-card {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(155%);
+      -webkit-backdrop-filter: blur(22px) saturate(155%);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      box-shadow:
+        0 12px 32px -8px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 0 var(--glass-highlight);
+      overflow: hidden;
+      transition: transform var(--anim-duration) cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color var(--anim-duration) ease,
+                  box-shadow var(--anim-duration) ease;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.22),
+        color-mix(in srgb, var(--accent-primary) 35%, transparent) 45%,
+        rgba(255, 255, 255, 0.03) 100%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .glass-hover:hover {
+      border-color: color-mix(in srgb, var(--accent-light) 45%, transparent);
+      box-shadow:
+        0 16px 38px -10px rgba(0, 0, 0, 0.75),
+        0 0 22px -6px color-mix(in srgb, var(--accent-primary) 35%, transparent),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.24);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.2s ease;
+    }
+
+    .btn-press {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.2s ease,
+                  background-color 0.2s ease,
+                  opacity 0.2s ease;
+    }
+
+    .btn-press:active {
+      transform: scale(0.96);
+    }
+
+    .btn-neon {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #FFFFFF;
+      box-shadow: 0 8px 24px -6px color-mix(in srgb, var(--accent-primary) 65%, transparent),
+                  inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-neon:hover {
+      box-shadow: 0 10px 28px -4px color-mix(in srgb, var(--accent-primary) 80%, transparent),
+                  inset 0 1px 0 0 rgba(255, 255, 255, 0.45);
+    }
+
+    /* Bottom Navigation Liquid Glass */
+    .bottom-nav-wrap {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: 0 12px 12px;
+      pointer-events: none;
+    }
+
+    .bottom-nav {
+      pointer-events: auto;
+      max-width: 560px;
+      margin: 0 auto;
+      height: 68px;
+      border-radius: 26px;
+      background: rgba(17, 19, 26, 0.78);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 18px 40px -8px rgba(0, 0, 0, 0.85),
+        0 0 28px -8px color-mix(in srgb, var(--accent-primary) 30%, transparent),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      position: relative;
+    }
+
+    .nav-item {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 54px;
+      margin: 0 4px;
+      border-radius: 9999px;
+      color: #A1A1AA;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      overflow: hidden;
+      transition: color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.22s ease,
+                  box-shadow 0.26s ease;
+    }
+
+    /* Efek Liquid Glass saat tombol navigasi ditekan */
+    .nav-item::before,
+    .nav-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: radial-gradient(
+        circle at 50% 18%,
+        rgba(255, 255, 255, 0.26),
+        color-mix(in srgb, var(--accent-primary) 28%, transparent) 55%,
+        color-mix(in srgb, var(--accent-secondary) 16%, transparent) 100%
+      );
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .nav-item:active,
+    .nav-btn:active {
+      transform: scale(0.93);
+    }
+
+    .nav-item:active::before,
+    .nav-btn:active::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .nav-item.active,
+    .nav-btn.is-selected {
+      color: #FFFFFF;
+      box-shadow:
+        0 0 18px -3px color-mix(in srgb, var(--accent-primary) 65%, transparent),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .nav-item.active .nav-icon-box,
+    .nav-btn.is-selected .nav-icon-box {
+      color: var(--accent-light);
+      filter: drop-shadow(0 0 12px color-mix(in srgb, var(--accent-primary) 85%, transparent));
+      transform: translateY(-1.5px) scale(1.06);
+    }
+
+    .nav-icon-box {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.22s ease,
+                  filter 0.24s ease;
+    }
+
+    /* Kapsul Liquid Glass lonjong aktif yang meluncur mulus antar menu */
+    .nav-liquid-pill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 48px;
+      border-radius: 9999px;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        155deg,
+        color-mix(in srgb, var(--accent-primary) 34%, rgba(255, 255, 255, 0.14)),
+        color-mix(in srgb, var(--accent-secondary) 22%, rgba(17, 19, 26, 0.58)) 65%,
+        rgba(255, 255, 255, 0.06) 100%
+      );
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid color-mix(in srgb, var(--accent-light) 55%, rgba(255, 255, 255, 0.28));
+      box-shadow:
+        0 8px 24px -4px color-mix(in srgb, var(--accent-primary) 65%, transparent),
+        0 0 22px -2px color-mix(in srgb, var(--accent-secondary) 45%, transparent),
+        inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.38),
+        inset 0 -1px 2px 0 color-mix(in srgb, var(--accent-primary) 35%, transparent);
+      transition: transform 0.38s cubic-bezier(0.22, 1.14, 0.36, 1),
+                  width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.25s ease;
+    }
+
+    /* Specular highlight pada bagian atas kapsul kaca */
+    .nav-liquid-pill::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 10%;
+      right: 10%;
+      height: 42%;
+      border-radius: 9999px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.32) 0%,
+        rgba(255, 255, 255, 0.04) 100%
+      );
+      pointer-events: none;
+    }
+
+    .nav-active-dot {
+      position: absolute;
+      bottom: 4px;
+      width: 16px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-light), #FFFFFF, var(--accent-light));
+      box-shadow: 0 0 10px var(--accent-light);
+      transition: opacity 0.25s ease;
+    }
+
+    /* Prominent Center QRIS Liquid Glass Button */
+    .qris-center-btn {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      margin-top: -22px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.34), transparent 55%),
+                  linear-gradient(145deg, var(--accent-primary), var(--accent-secondary));
+      border: 2px solid rgba(255, 255, 255, 0.32);
+      box-shadow:
+        0 10px 28px -4px color-mix(in srgb, var(--accent-primary) 85%, transparent),
+        0 0 24px rgba(139, 92, 246, 0.55),
+        inset 0 2px 3px rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .qris-center-btn:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow:
+        0 14px 34px -4px color-mix(in srgb, var(--accent-primary) 95%, transparent),
+        0 0 32px rgba(167, 139, 250, 0.7),
+        inset 0 2px 4px rgba(255, 255, 255, 0.55);
+    }
+
+    .qris-center-btn:active {
+      transform: scale(0.93);
+    }
+
+    /* Smooth View Transitions */
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-enter {
+      animation: pageEnter var(--anim-duration) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Slide-up Modal Sheet */
+    @keyframes sheetUp {
+      from {
+        opacity: 0;
+        transform: translateY(100%);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-enter {
+      animation: sheetUp 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-enter {
+      animation: modalPop 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #08090D;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(139, 92, 246, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(139, 92, 246, 0.6);
+    }
+
+    /* Inputs */
+    .glass-input {
+      width: 100%;
+      background: rgba(11, 13, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 10px 14px;
+      color: #FFFFFF;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .glass-input:focus {
+      border-color: var(--accent-light);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 24%, transparent);
+    }
+
+    .glass-input option {
+      background: #11131A;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#08090D] text-white antialiased selection:bg-[#8B5CF6]/40 selection:text-white">
+  <!-- Ambient Liquid Glass Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="app" class="relative z-10 min-h-screen flex flex-col">
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-30 px-4 sm:px-6 pt-3 pb-3 bg-[#08090D]/70 backdrop-blur-xl border-b border-white/[0.07]">
+      <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="headerBrandBadge" class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 bg-gradient-to-br from-[#8B5CF6]/30 to-[#6366F1]/25 border border-white/15 shadow-lg shadow-[#8B5CF6]/20 overflow-hidden">
+            <span class="font-extrabold text-sm tracking-wider text-white">FS</span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 id="headerStoreName" class="text-base sm:text-lg font-extrabold tracking-tight text-white truncate">
+                FULZZ STORE
+              </h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#8B5CF6]/20 text-[#A78BFA] border border-[#8B5CF6]/30">
+                Management System
+              </span>
+            </div>
+            <p id="headerSlogan" class="text-[11px] sm:text-xs text-[#A1A1AA] truncate">
+              Smart Management. Premium Experience.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="quickAddBtn"
+            type="button"
+            class="btn-press btn-neon px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 cursor-pointer"
+          >
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Order Joki</span>
+          </button>
+          <button
+            id="headerProfileBtn"
+            type="button"
+            title="Profil & Pengaturan"
+            class="btn-press w-10 h-10 rounded-xl glass-pill flex items-center justify-center overflow-hidden cursor-pointer hover:border-[#A78BFA]/50"
+          >
+            <img id="headerAvatarImg" src="" alt="Admin" class="w-full h-full object-cover hidden" />
+            <i id="headerAvatarIcon" data-lucide="user-round" class="w-4 h-4 text-[#A78BFA]"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Swipeable Main Content Area -->
+    <main id="mainContent" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-28">
+      <!-- Hero Banner -->
+      <section class="glass-card card-pad p-4 sm:p-6 mb-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11px] text-[#A78BFA] font-medium">
+              <span class="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse"></span>
+              <span id="adminGreeting">Halo, @fulzzadmin</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+              FULZZ STORE <span class="text-[#A78BFA] font-semibold">— Management System</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-[#A1A1AA] max-w-2xl">
+              Kelola pesanan, simpan hasil, dan pantau keuangan dalam satu tempat.
+            </p>
+          </div>
+          <div id="heroStoreDescWrap" class="md:max-w-xs text-xs text-[#A1A1AA] bg-white/[0.03] border border-white/[0.08] rounded-2xl p-3">
+            <div class="text-[10px] uppercase tracking-wider text-[#A78BFA] font-bold mb-1">Deskripsi Toko</div>
+            <p id="heroStoreDesc" class="leading-relaxed line-clamp-3">
+              Pusat layanan joki game profesional, cepat, aman, dan terstruktur dengan pencatatan keuangan real-time.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dynamic Route Container -->
+      <div id="viewContainer" class="page-enter"></div>
+    </main>
+
+    <!-- Bottom Navigation Bar (5 Menus, Prominent Center QRIS) -->
+    <nav class="bottom-nav-wrap" aria-label="Navigasi Utama">
+      <div id="bottomNavBar" class="bottom-nav">
+        <!-- Sliding Liquid Glass Capsule Indicator -->
+        <div id="navLiquidPill" class="nav-liquid-pill" aria-hidden="true"></div>
+
+        <button type="button" class="nav-item nav-btn active is-selected" data-tab="home" aria-label="Home">
+          <span class="nav-icon-box"><i data-lucide="home" class="w-5 h-5"></i></span>
+          <span>Home</span>
+          <span class="nav-active-dot"></span>
+        </button>
+
+        <button type="button" class="nav-item nav-btn" data-tab="gallery" aria-label="Hasil Joki">
+          <span class="nav-icon-box"><i data-lucide="images" class="w-5 h-5"></i></span>
+          <span>Hasil Joki</span>
+          <span class="nav-active-dot opacity-0"></span>
+        </button>
+
+        <!-- Prominent Center QRIS Button -->
+        <div class="flex flex-col items-center justify-center relative z-10">
+          <button type="button" id="qrisNavBtn" class="qris-center-btn nav-btn" aria-label="QRIS Pembayaran">
+            <i data-lucide="qr-code" class="w-7 h-7"></i>
+          </button>
+          <span class="text-[10px] font-bold text-[#A78BFA] mt-0.5 tracking-wide">QRIS</span>
+        </div>
+
+        <button type="button" class="nav-item nav-btn" data-tab="finance" aria-label="Keuangan">
+          <span class="nav-icon-box"><i data-lucide="wallet" class="w-5 h-5"></i></span>
+          <span>Keuangan</span>
+          <span class="nav-active-dot opacity-0"></span>
+        </button>
+
+        <button type="button" class="nav-item nav-btn" data-tab="profile" aria-label="Profil">
+          <span class="nav-icon-box"><i data-lucide="user" class="w-5 h-5"></i></span>
+          <span>Profil</span>
+          <span class="nav-active-dot opacity-0"></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Slide-Up QRIS Panel Modal -->
+  <div id="qrisSheetOverlay" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="qrisSheetPanel" class="sheet-enter w-full sm:max-w-lg max-h-[92vh] overflow-y-auto glass-card rounded-t-[28px] sm:rounded-[28px] p-5 sm:p-6 border-t border-[#8B5CF6]/40">
+      <div class="w-12 h-1.5 rounded-full bg-white/20 mx-auto mb-4 sm:hidden"></div>
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#A78BFA]">Pembayaran Instan</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-white">QRIS FULZZ STORE</h3>
+        </div>
+        <button id="closeQrisBtn" type="button" class="btn-press w-9 h-9 rounded-full glass-pill flex items-center justify-center text-[#A1A1AA] hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- QRIS Display Area -->
+      <div id="qrisPreviewBox" class="mb-5 rounded-2xl bg-[#08090D]/80 border border-white/10 p-4 flex flex-col items-center justify-center min-h-[240px] relative">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- QRIS Upload & Metadata Form -->
+      <form id="qrisForm" class="space-y-3.5">
+        <div class="flex flex-wrap gap-2">
+          <label class="btn-press btn-neon px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 cursor-pointer">
+            <i data-lucide="upload" class="w-4 h-4"></i>
+            <span id="qrisUploadLabel">Upload Gambar QRIS</span>
+            <input id="qrisFileInput" type="file" accept="image/*" class="hidden" />
+          </label>
+          <button id="qrisZoomBtn" type="button" class="btn-press glass-pill px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 text-white cursor-pointer disabled:opacity-40" disabled>
+            <i data-lucide="zoom-in" class="w-4 h-4 text-[#A78BFA]"></i>
+            <span>Perbesar QRIS</span>
+          </button>
+          <button id="qrisDeleteImgBtn" type="button" class="btn-press px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 bg-[#EF4444]/15 text-[#EF4444] border border-[#EF4444]/30 cursor-pointer disabled:opacity-40" disabled>
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+            <span>Hapus Gambar</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Nama Pemilik QRIS</label>
+            <input id="qrisOwnerInput" type="text" placeholder="Contoh: Fulzz Store Official" class="glass-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Nama Toko</label>
+            <input id="qrisStoreInput" type="text" placeholder="FULZZ STORE" class="glass-input" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Nomor WhatsApp Toko (Opsional)</label>
+          <input id="qrisWaInput" type="text" placeholder="Contoh: 081234567890" class="glass-input" />
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
+          <button id="qrisResetBtn" type="button" class="btn-press px-4 py-2.5 rounded-xl text-xs font-semibold bg-white/[0.05] hover:bg-white/[0.1] text-[#A1A1AA] hover:text-white border border-white/10 cursor-pointer">
+            Reset QRIS
+          </button>
+          <button type="submit" class="btn-press btn-neon px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Simpan Perubahan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Generic Form / Detail / Lightbox Modal -->
+  <div id="modalBackdrop" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="modalCard" class="modal-enter w-full sm:max-w-2xl max-h-[92vh] overflow-y-auto glass-card rounded-t-[26px] sm:rounded-[26px] p-5 sm:p-6">
+      <div class="flex items-center justify-between gap-3 pb-3 mb-4 border-b border-white/10">
+        <h3 id="modalTitle" class="text-lg font-extrabold text-white">Modal</h3>
+        <button id="modalCloseBtn" type="button" class="btn-press w-9 h-9 rounded-full glass-pill flex items-center justify-center text-[#A1A1AA] hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Dialog -->
+  <div id="confirmBackdrop" class="fixed inset-0 z-[60] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-enter w-full max-w-sm glass-card p-5 border border-[#EF4444]/30">
+      <div class="w-11 h-11 rounded-2xl bg-[#EF4444]/15 border border-[#EF4444]/30 flex items-center justify-center text-[#EF4444] mb-3">
+        <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+      </div>
+      <h4 id="confirmTitle" class="text-base font-extrabold text-white mb-1">Konfirmasi Tindakan</h4>
+      <p id="confirmMessage" class="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-5">
+        Apakah Anda yakin ingin melanjutkan tindakan ini?
+      </p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="confirmCancelBtn" type="button" class="btn-press px-4 py-2 rounded-xl text-xs font-semibold glass-pill text-[#A1A1AA] hover:text-white cursor-pointer">
+          Batal
+        </button>
+        <button id="confirmOkBtn" type="button" class="btn-press px-4 py-2 rounded-xl text-xs font-semibold bg-[#EF4444] text-white shadow-lg shadow-[#EF4444]/30 cursor-pointer">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed top-20 right-4 left-4 sm:left-auto sm:w-96 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /**
+     * FULZZ STORE — MANAGEMENT SYSTEM
+     * Single-file application with IndexedDB + localStorage fallback,
+     * automatic non-duplicate financial sync, swipe navigation,
+     * interactive SVG/Canvas charts, QRIS slide-up sheet, and Backup/Restore/CSV.
+     */
+
+    const APP_VERSION = 'v2.4.0-liquid';
+    const STORAGE_KEY = 'fulzz_store_ms_state_v1';
+    const IDB_NAME = 'FulzzStoreManagementDB';
+    const IDB_STORE = 'stateStore';
+    const TABS = ['home', 'gallery', 'finance', 'profile'];
+
+    const DEFAULT_EXPENSE_CATEGORIES = [
+      'Server & VPN',
+      'Iklan & Promosi',
+      'Komisi Joki',
+      'Operasional & Kuota',
+      'Lainnya',
+    ];
+
+    const PRESET_ACCENTS = [
+      { id: 'violet', name: 'Ungu Neon', primary: '#8B5CF6', light: '#A78BFA', secondary: '#6366F1' },
+      { id: 'electric', name: 'Biru Elektrik', primary: '#6366F1', light: '#818CF8', secondary: '#8B5CF6' },
+      { id: 'cyan-violet', name: 'Cyan & Violet', primary: '#7C3AED', light: '#38BDF8', secondary: '#06B6D4' },
+    ];
+
+    function createInitialState() {
+      const today = new Date().toISOString().slice(0, 10);
+      const d1 = daysAgoISO(1);
+      const d2 = daysAgoISO(2);
+      const d3 = daysAgoISO(4);
+      const d6 = daysAgoISO(6);
+
+      return {
+        settings: {
+          storeName: 'FULZZ STORE',
+          slogan: 'Smart Management. Premium Experience.',
+          description: 'Pusat layanan joki game profesional, cepat, aman, dan terstruktur dengan pencatatan keuangan real-time.',
+          adminUsername: '@fulzzadmin',
+          profilePhoto: '',
+          storeLogo: '',
+          accentPreset: 'violet',
+          animationsEnabled: true,
+          compactMode: false,
+        },
+        qris: {
+          imageData: '',
+          ownerName: 'Fulzz Store Official',
+          storeName: 'FULZZ STORE',
+          whatsapp: '081234567890',
+        },
+        expenseCategories: [...DEFAULT_EXPENSE_CATEGORIES],
+        orders: [
+          {
+            id: 'ord-101',
+            customerName: 'Raka Pratama',
+            customerIdentity: 'ID 88492019 (3021)',
+            socialName: 'Raka Gaming',
+            socialUsername: '@raka.mlbb',
+            socialType: 'Instagram',
+            gameName: 'Mobile Legends',
+            serviceName: 'Joki Rank Mythic Glory ke Immortal',
+            price: 350000,
+            orderDate: d1,
+            status: 'Selesai',
+            paymentConfirmed: true,
+            notes: 'Login Moonton via email & verifikasi OTP siap.',
+            photos: [
+              makeSampleProofSVG('IMMORTAL 100★', 'Raka Pratama • MLBB', '#8B5CF6', '#22C55E'),
+              makeSampleProofSVG('WIN STREAK 12x', 'MVP Medal • Rank Done', '#6366F1', '#A78BFA'),
+            ],
+            createdAt: Date.now() - 86400000,
+          },
+          {
+            id: 'ord-102',
+            customerName: 'Nadia Putri',
+            customerIdentity: 'UID 812904412',
+            socialName: 'Nadia.exe',
+            socialUsername: '@nadiaputri_tt',
+            socialType: 'TikTok',
+            gameName: 'Genshin Impact',
+            serviceName: 'Eksplorasi Fontaine + Quest Archon',
+            price: 185000,
+            orderDate: d2,
+            status: 'Dalam proses',
+            paymentConfirmed: true,
+            notes: 'Jangan pakai Primogems & Fragile Resin.',
+            photos: [
+              makeSampleProofSVG('FONTAINE 98%', 'Nadia Putri • Genshin', '#6366F1', '#38BDF8'),
+            ],
+            createdAt: Date.now() - 172800000,
+          },
+          {
+            id: 'ord-103',
+            customerName: 'Dimas Aditya',
+            customerIdentity: 'ID 519283746',
+            socialName: 'Dimas FF',
+            socialUsername: '085233441122',
+            socialType: 'WhatsApp',
+            gameName: 'Free Fire',
+            serviceName: 'Push Rank CS Master ke Elite Master',
+            price: 120000,
+            orderDate: d3,
+            status: 'Selesai',
+            paymentConfirmed: true,
+            notes: 'Akun login Google, selesai tepat waktu.',
+            photos: [
+              makeSampleProofSVG('ELITE MASTER', 'Dimas Aditya • FF CS', '#22C55E', '#8B5CF6'),
+            ],
+            createdAt: Date.now() - 345600000,
+          },
+          {
+            id: 'ord-104',
+            customerName: 'Kevin Wijaya',
+            customerIdentity: 'RiotID #KVN01',
+            socialName: 'Kevin Valo',
+            socialUsername: '@kevinwijaya.fb',
+            socialType: 'Facebook',
+            gameName: 'Valorant',
+            serviceName: 'Placement & Rank Ascendant',
+            price: 275000,
+            orderDate: today,
+            status: 'Menunggu',
+            paymentConfirmed: false,
+            notes: 'Menunggu antrean slot malam hari.',
+            photos: [],
+            createdAt: Date.now() - 3600000,
+          },
+        ],
+        transactions: [
+          {
+            id: 'tx-sync-ord-101',
+            linkedOrderId: 'ord-101',
+            type: 'income',
+            title: 'Joki Rank Mythic Glory ke Immortal',
+            partyName: 'Raka Pratama',
+            categoryOrMethod: 'QRIS',
+            amount: 350000,
+            date: d1,
+            paymentStatus: 'Lunas',
+            notes: 'Otomatis tersinkron dari pesanan #ord-101',
+            createdAt: Date.now() - 86000000,
+          },
+          {
+            id: 'tx-sync-ord-102',
+            linkedOrderId: 'ord-102',
+            type: 'income',
+            title: 'Eksplorasi Fontaine + Quest Archon',
+            partyName: 'Nadia Putri',
+            categoryOrMethod: 'Transfer Bank',
+            amount: 185000,
+            date: d2,
+            paymentStatus: 'Lunas',
+            notes: 'Otomatis tersinkron dari pesanan #ord-102',
+            createdAt: Date.now() - 172000000,
+          },
+          {
+            id: 'tx-sync-ord-103',
+            linkedOrderId: 'ord-103',
+            type: 'income',
+            title: 'Push Rank CS Master ke Elite Master',
+            partyName: 'Dimas Aditya',
+            categoryOrMethod: 'E-Wallet',
+            amount: 120000,
+            date: d3,
+            paymentStatus: 'Lunas',
+            notes: 'Otomatis tersinkron dari pesanan #ord-103',
+            createdAt: Date.now() - 345000000,
+          },
+          {
+            id: 'tx-exp-201',
+            linkedOrderId: null,
+            type: 'expense',
+            title: 'Komisi Worker Joki Rank',
+            partyName: 'Tim Worker',
+            categoryOrMethod: 'Komisi Joki',
+            amount: 140000,
+            date: d1,
+            paymentStatus: 'Lunas',
+            notes: 'Pembagian hasil joki selesai',
+            createdAt: Date.now() - 80000000,
+          },
+          {
+            id: 'tx-exp-202',
+            linkedOrderId: null,
+            type: 'expense',
+            title: 'Boost Postingan IG & TikTok',
+            partyName: 'Meta / TikTok Ads',
+            categoryOrMethod: 'Iklan & Promosi',
+            amount: 75000,
+            date: d6,
+            paymentStatus: 'Lunas',
+            notes: 'Promosi katalog joki mingguan',
+            createdAt: Date.now() - 500000000,
+          },
+        ],
+        activities: [
+          {
+            id: 'act-1',
+            text: 'Pesanan Raka Pratama (MLBB) ditandai Selesai & masuk kas',
+            time: 'Kemarin',
+            type: 'income',
+          },
+          {
+            id: 'act-2',
+            text: '2 foto hasil joki tersimpan di galeri Raka Pratama',
+            time: 'Kemarin',
+            type: 'gallery',
+          },
+          {
+            id: 'act-3',
+            text: 'Pesanan baru dari Kevin Wijaya (Valorant) masuk antrean',
+            time: 'Hari ini',
+            type: 'order',
+          },
+        ],
+      };
+    }
+
+    function daysAgoISO(days) {
+      const d = new Date();
+      d.setDate(d.getDate() - days);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function makeSampleProofSVG(title, subtitle, c1, c2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0B0E18"/>
+            <stop offset="55%" stop-color="${c1}" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="${c2}" stop-opacity="0.3"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="500" fill="url(#g)"/>
+        <circle cx="650" cy="110" r="130" fill="${c1}" opacity="0.22"/>
+        <circle cx="150" cy="410" r="150" fill="${c2}" opacity="0.18"/>
+        <rect x="44" y="44" width="712" height="412" rx="28" fill="rgba(17,19,26,0.68)" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+        <text x="84" y="115" fill="#A78BFA" font-family="sans-serif" font-size="20" font-weight="700" letter-spacing="2">FULZZ STORE • BUKTI HASIL JOKI</text>
+        <text x="84" y="235" fill="#FFFFFF" font-family="sans-serif" font-size="52" font-weight="800">${escapeXML(title)}</text>
+        <text x="84" y="290" fill="#D4D4D8" font-family="sans-serif" font-size="26" font-weight="500">${escapeXML(subtitle)}</text>
+        <rect x="84" y="345" width="230" height="48" rx="24" fill="rgba(34,197,94,0.2)" stroke="#22C55E" stroke-width="1.5"/>
+        <text x="199" y="376" text-anchor="middle" fill="#4ADE80" font-family="sans-serif" font-size="18" font-weight="700">VERIFIED RESULT</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function escapeXML(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeHTML(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatRupiah(amount = 0) {
+      const num = Number(amount) || 0;
+      const sign = num < 0 ? '-' : '';
+      return sign + 'Rp ' + Math.abs(Math.round(num)).toLocaleString('id-ID');
+    }
+
+    function formatDateID(dateStr) {
+      if (!dateStr) return '-';
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return dateStr;
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+      const mIdx = parseInt(parts[1], 10) - 1;
+      return `${parseInt(parts[2], 10)} ${months[mIdx] || parts[1]} ${parts[0]}`;
+    }
+
+    // App Runtime State
+    let state = createInitialState();
+    let activeTab = 'home';
+    let chartPeriod = 'bulanan';
+    let galleryFilter = { search: '', status: 'Semua', date: '' };
+    let financeFilter = { search: '', type: 'all', dateFrom: '', dateTo: '', month: '' };
+    let qrisZoomed = false;
+    let confirmCallback = null;
+
+    // IndexedDB + localStorage persistence
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) {
+          reject(new Error('IndexedDB tidak tersedia'));
+          return;
+        }
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadPersistedState() {
+      try {
+        const db = await openDB();
+        const idbData = await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const store = tx.objectStore(IDB_STORE);
+          const getReq = store.get('main');
+          getReq.onsuccess = () => resolve(getReq.result);
+          getReq.onerror = () => reject(getReq.error);
+        });
+        if (idbData && typeof idbData === 'object') {
+          return mergeWithDefaults(idbData);
+        }
+      } catch (_) {
+        // Fallback to localStorage
+      }
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          return mergeWithDefaults(JSON.parse(raw));
+        }
+      } catch (_) {
+        // Ignore parse failure
+      }
+      return createInitialState();
+    }
+
+    function mergeWithDefaults(parsed) {
+      const base = createInitialState();
+      return {
+        ...base,
+        ...parsed,
+        settings: { ...base.settings, ...(parsed.settings || {}) },
+        qris: { ...base.qris, ...(parsed.qris || {}) },
+        expenseCategories: Array.isArray(parsed.expenseCategories) && parsed.expenseCategories.length
+          ? parsed.expenseCategories
+          : base.expenseCategories,
+        orders: Array.isArray(parsed.orders) ? parsed.orders : base.orders,
+        transactions: Array.isArray(parsed.transactions) ? parsed.transactions : base.transactions,
+        activities: Array.isArray(parsed.activities) ? parsed.activities : base.activities,
+      };
+    }
+
+    async function saveState(toastMsg = null) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {
+        // localStorage quota may be full if many large images exist; IndexedDB handles larger data
+      }
+
+      try {
+        const db = await openDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          const store = tx.objectStore(IDB_STORE);
+          const putReq = store.put(state, 'main');
+          putReq.onsuccess = () => resolve();
+          putReq.onerror = () => reject(putReq.error);
+        });
+      } catch (_) {
+        // Already attempted localStorage
+      }
+
+      if (toastMsg) {
+        showToast(toastMsg, 'success');
+      }
+    }
+
+    function addActivity(text, type = 'order') {
+      state.activities.unshift({
+        id: 'act-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        text,
+        time: 'Baru saja',
+        type,
+      });
+      if (state.activities.length > 25) {
+        state.activities = state.activities.slice(0, 25);
+      }
+    }
+
+    /**
+     * Automatic Financial Sync for Orders
+     * Prevents duplicate transactions by matching `linkedOrderId`.
+     * When order status is 'Selesai' or paymentConfirmed is true (and status !== 'Dibatalkan'),
+     * ensure a single income transaction exists with the current order price.
+     * If cancelled or payment unconfirmed, remove the linked auto-synced income.
+     */
+    function syncOrderToFinance(order) {
+      const linkedId = 'tx-sync-' + order.id;
+      const shouldRecordIncome = order.status !== 'Dibatalkan' && (order.paymentConfirmed || order.status === 'Selesai');
+      const existingIdx = state.transactions.findIndex(
+        (t) => t.linkedOrderId === order.id || t.id === linkedId
+      );
+
+      if (shouldRecordIncome) {
+        const syncedTx = {
+          id: existingIdx >= 0 ? state.transactions[existingIdx].id : linkedId,
+          linkedOrderId: order.id,
+          type: 'income',
+          title: `${order.serviceName} (${order.gameName})`,
+          partyName: order.customerName,
+          categoryOrMethod: existingIdx >= 0 ? state.transactions[existingIdx].categoryOrMethod : 'QRIS / Transfer',
+          amount: Number(order.price) || 0,
+          date: order.orderDate || new Date().toISOString().slice(0, 10),
+          paymentStatus: 'Lunas',
+          notes: `Otomatis tersinkron dari pesanan #${order.id}`,
+          createdAt: existingIdx >= 0 ? state.transactions[existingIdx].createdAt : Date.now(),
+        };
+
+        if (existingIdx >= 0) {
+          state.transactions[existingIdx] = syncedTx;
+        } else {
+          state.transactions.unshift(syncedTx);
+        }
+      } else if (existingIdx >= 0) {
+        state.transactions.splice(existingIdx, 1);
+      }
+    }
+
+    function computeFinancialSummary() {
+      let totalIncome = 0;
+      let totalExpense = 0;
+
+      for (const tx of state.transactions) {
+        const amt = Number(tx.amount) || 0;
+        if (tx.type === 'income') totalIncome += amt;
+        else if (tx.type === 'expense') totalExpense += amt;
+      }
+
+      const netBalance = totalIncome - totalExpense;
+      const totalOrders = state.orders.length;
+      const completedOrders = state.orders.filter((o) => o.status === 'Selesai').length;
+      const inProgressOrders = state.orders.filter((o) => o.status === 'Dalam proses').length;
+      const savedResultsCount = state.orders.reduce(
+        (acc, o) => acc + ((Array.isArray(o.photos) && o.photos.length > 0) || o.status === 'Selesai' ? 1 : 0),
+        0
+      );
+
+      return {
+        totalIncome,
+        totalExpense,
+        netBalance,
+        totalOrders,
+        completedOrders,
+        inProgressOrders,
+        savedResultsCount,
+      };
+    }
+
+    // Apply Theme & Header Branding
+    function applyThemeAndHeader() {
+      const preset = PRESET_ACCENTS.find((p) => p.id === state.settings.accentPreset) || PRESET_ACCENTS[0];
+      const root = document.documentElement;
+      root.style.setProperty('--accent-primary', preset.primary);
+      root.style.setProperty('--accent-light', preset.light);
+      root.style.setProperty('--accent-secondary', preset.secondary);
+
+      document.body.classList.toggle('reduced-motion', !state.settings.animationsEnabled);
+      document.body.classList.toggle('compact-density', !!state.settings.compactMode);
+
+      document.getElementById('headerStoreName').textContent = state.settings.storeName || 'FULZZ STORE';
+      document.getElementById('headerSlogan').textContent = state.settings.slogan || 'Smart Management. Premium Experience.';
+      document.getElementById('adminGreeting').textContent = `Admin aktif: ${state.settings.adminUsername || '@fulzzadmin'}`;
+      document.getElementById('heroStoreDesc').textContent = state.settings.description || '';
+
+      const badge = document.getElementById('headerBrandBadge');
+      if (state.settings.storeLogo) {
+        badge.innerHTML = `<img src="${state.settings.storeLogo}" alt="Logo Toko" class="w-full h-full object-cover" />`;
+      } else {
+        const initials = (state.settings.storeName || 'FS')
+          .split(/\s+/)
+          .slice(0, 2)
+          .map((w) => w[0])
+          .join('')
+          .toUpperCase();
+        badge.innerHTML = `<span class="font-extrabold text-sm tracking-wider text-white">${escapeHTML(initials || 'FS')}</span>`;
+      }
+
+      const avatarImg = document.getElementById('headerAvatarImg');
+      const avatarIcon = document.getElementById('headerAvatarIcon');
+      if (state.settings.profilePhoto) {
+        avatarImg.src = state.settings.profilePhoto;
+        avatarImg.classList.remove('hidden');
+        avatarIcon.classList.add('hidden');
+      } else {
+        avatarImg.classList.add('hidden');
+        avatarIcon.classList.remove('hidden');
+      }
+    }
+
+    // Navigation & Swipe Support
+    function updateLiquidNavIndicator() {
+      const pill = document.getElementById('navLiquidPill');
+      const navBar = document.getElementById('bottomNavBar');
+      const activeBtn = document.querySelector(`.nav-item[data-tab="${activeTab}"]`);
+      if (!pill || !navBar || !activeBtn) return;
+
+      const navRect = navBar.getBoundingClientRect();
+      const btnRect = activeBtn.getBoundingClientRect();
+
+      // Kapsul lonjong proporsional di dalam area tombol tab aktif (tanpa melar berlebih)
+      const pillWidth = Math.max(48, Math.min(btnRect.width - 8, 86));
+      const pillHeight = Math.max(42, Math.min(btnRect.height - 6, 50));
+      const centerX = btnRect.left - navRect.left + btnRect.width / 2;
+      const centerY = btnRect.top - navRect.top + btnRect.height / 2;
+
+      const left = centerX - pillWidth / 2;
+      const top = centerY - pillHeight / 2;
+
+      pill.style.width = `${pillWidth}px`;
+      pill.style.height = `${pillHeight}px`;
+      pill.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+      pill.style.opacity = '1';
+    }
+
+    function switchTab(tabName) {
+      if (!TABS.includes(tabName)) return;
+      activeTab = tabName;
+
+      document.querySelectorAll('.nav-item').forEach((btn) => {
+        const isMatch = btn.dataset.tab === tabName;
+        btn.classList.toggle('active', isMatch);
+        btn.classList.toggle('is-selected', isMatch);
+        const dot = btn.querySelector('.nav-active-dot');
+        if (dot) dot.classList.toggle('opacity-0', !isMatch);
+      });
+
+      updateLiquidNavIndicator();
+
+      const container = document.getElementById('viewContainer');
+      container.classList.remove('page-enter');
+      void container.offsetWidth;
+      container.classList.add('page-enter');
+
+      renderActiveView();
+      window.scrollTo({ top: 0, behavior: state.settings.animationsEnabled ? 'smooth' : 'auto' });
+    }
+
+    function setupSwipeNavigation() {
+      const target = document.getElementById('mainContent');
+      let startX = 0;
+      let startY = 0;
+
+      target.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches.length !== 1) return;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+
+      target.addEventListener(
+        'touchend',
+        (e) => {
+          if (!startX || e.changedTouches.length !== 1) return;
+          const dx = e.changedTouches[0].clientX - startX;
+          const dy = e.changedTouches[0].clientY - startY;
+          startX = 0;
+          startY = 0;
+
+          // Horizontal swipe threshold (> 75px) and clearly horizontal
+          if (Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+            const idx = TABS.indexOf(activeTab);
+            if (dx < 0 && idx < TABS.length - 1) {
+              switchTab(TABS[idx + 1]);
+            } else if (dx > 0 && idx > 0) {
+              switchTab(TABS[idx - 1]);
+            }
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    // View Router
+    function renderActiveView() {
+      const container = document.getElementById('viewContainer');
+      switch (activeTab) {
+        case 'home':
+          container.innerHTML = renderDashboardHTML();
+          bindDashboardEvents();
+          break;
+        case 'gallery':
+          container.innerHTML = renderGalleryHTML();
+          bindGalleryEvents();
+          break;
+        case 'finance':
+          container.innerHTML = renderFinanceHTML();
+          bindFinanceEvents();
+          break;
+        case 'profile':
+          container.innerHTML = renderProfileHTML();
+          bindProfileEvents();
+          break;
+        default:
+          container.innerHTML = renderDashboardHTML();
+          bindDashboardEvents();
+      }
+      lucide.createIcons();
+    }
+
+    // 1. DASHBOARD VIEW
+    function renderDashboardHTML() {
+      const s = computeFinancialSummary();
+      const recentOrders = [...state.orders].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 5);
+      const recentActs = state.activities.slice(0, 6);
+
+      return `
+        <div class="space-y-5">
+          <!-- 7 Liquid Glass Stat Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="glass-card glass-hover card-pad p-4 col-span-2 sm:col-span-1">
+              <div class="flex items-center justify-between text-xs text-[#A1A1AA] mb-2">
+                <span>Saldo Bersih</span>
+                <span class="w-8 h-8 rounded-xl bg-[#8B5CF6]/20 text-[#A78BFA] flex items-center justify-center">
+                  <i data-lucide="scale" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <div class="text-xl sm:text-2xl font-extrabold ${s.netBalance >= 0 ? 'text-white' : 'text-[#EF4444]'}">
+                ${formatRupiah(s.netBalance)}
+              </div>
+              <div class="text-[11px] text-[#A1A1AA] mt-1">Pemasukan − Pengeluaran</div>
+            </div>
+
+            <div class="glass-card glass-hover card-pad p-4">
+              <div class="flex items-center justify-between text-xs text-[#A1A1AA] mb-2">
+                <span>Total Pemasukan</span>
+                <span class="w-8 h-8 rounded-xl bg-[#22C55E]/15 text-[#22C55E] flex items-center justify-center">
+                  <i data-lucide="trending-up" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <div class="text-lg sm:text-xl font-extrabold text-[#22C55E]">${formatRupiah(s.totalIncome)}</div>
+              <div class="text-[11px] text-[#A1A1AA] mt-1">Akumulasi uang masuk</div>
+            </div>
+
+            <div class="glass-card glass-hover card-pad p-4">
+              <div class="flex items-center justify-between text-xs text-[#A1A1AA] mb-2">
+                <span>Total Pengeluaran</span>
+                <span class="w-8 h-8 rounded-xl bg-[#EF4444]/15 text-[#EF4444] flex items-center justify-center">
+                  <i data-lucide="trending-down" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <div class="text-lg sm:text-xl font-extrabold text-[#EF4444]">${formatRupiah(s.totalExpense)}</div>
+              <div class="text-[11px] text-[#A1A1AA] mt-1">Biaya & operasional</div>
+            </div>
+
+            <div class="glass-card glass-hover card-pad p-4">
+              <div class="flex items-center justify-between text-xs text-[#A1A1AA] mb-2">
+                <span>Total Pesanan</span>
+                <span class="w-8 h-8 rounded-xl bg-[#6366F1]/20 text-[#818CF8] flex items-center justify-center">
+                  <i data-lucide="package" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <div class="text-xl sm:text-2xl font-extrabold text-white">${s.totalOrders}</div>
+              <div class="text-[11px] text-[#A1A1AA] mt-1">Semua order joki</div>
+            </div>
+
+            <div class="glass-card glass-hover card-pad p-4">
+              <div class="flex items-center justify-between text-xs text-[#A1A1AA] mb-2">
+                <span>Pesanan Selesai</span>
+                <span class="w-8 h-8 rounded-xl bg-[#22C55E]/15 text-[#22C55E] flex items-center justify-center">
+                  <i data-lucide="check-circle" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <div class="text-xl sm:text-2xl font-extrabold text-[#22C55E]">${s.completedOrders}</div>
+              <div class="text-[11px] text-[#A1A1AA] mt-1">Tuntas dikerjakan</div>
+            </div>
+
+            <div class="glass-card glass-hover card-pad p-4">
+              <div class="flex items-center justify-between text-xs text-[#A1A1AA] mb-2">
+                <span>Dalam Proses</span>
+                <span class="w-8 h-8 rounded-xl bg-[#8B5CF6]/20 text-[#A78BFA] flex items-center justify-center">
+                  <i data-lucide="loader" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <div class="text-xl sm:text-2xl font-extrabold text-[#A78BFA]">${s.inProgressOrders}</div>
+              <div class="text-[11px] text-[#A1A1AA] mt-1">Sedang dikerjakan</div>
+            </div>
+
+            <div class="glass-card glass-hover card-pad p-4 col-span-2 sm:col-span-1">
+              <div class="flex items-center justify-between text-xs text-[#A1A1AA] mb-2">
+                <span>Hasil Joki Tersimpan</span>
+                <span class="w-8 h-8 rounded-xl bg-[#8B5CF6]/20 text-[#A78BFA] flex items-center justify-center">
+                  <i data-lucide="award" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <div class="text-xl sm:text-2xl font-extrabold text-white">${s.savedResultsCount}</div>
+              <div class="text-[11px] text-[#A1A1AA] mt-1">Arsip bukti & hasil</div>
+            </div>
+          </div>
+
+          <!-- Chart + Activity Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="glass-card card-pad p-4 sm:p-5 lg:col-span-7">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="text-base font-bold text-white">Grafik Pemasukan & Pengeluaran</h3>
+                  <p class="text-xs text-[#A1A1AA]">Perbandingan arus kas berdasarkan periode</p>
+                </div>
+                <div class="inline-flex p-1 rounded-xl bg-white/[0.05] border border-white/10">
+                  ${['harian', 'mingguan', 'bulanan', 'tahunan']
+                    .map((p) => {
+                      const label = p[0].toUpperCase() + p.slice(1);
+                      const active = chartPeriod === p;
+                      return `<button type="button" data-period="${p}" class="dash-period-btn btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer ${
+                        active ? 'btn-neon' : 'text-[#A1A1AA] hover:text-white'
+                      }">${label}</button>`;
+                    })
+                    .join('')}
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 text-xs mb-3">
+                <span class="inline-flex items-center gap-1.5 text-[#22C55E] font-medium">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#22C55E]"></span> Pemasukan
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-[#EF4444] font-medium">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#EF4444]"></span> Pengeluaran
+                </span>
+              </div>
+
+              <div id="dashboardChartBox" class="w-full overflow-x-auto">
+                ${buildCashflowSVG(chartPeriod)}
+              </div>
+            </div>
+
+            <div class="glass-card card-pad p-4 sm:p-5 lg:col-span-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-base font-bold text-white">Aktivitas Terbaru</h3>
+                  <span class="text-[11px] text-[#A78BFA] font-semibold">Real-time</span>
+                </div>
+                ${
+                  recentActs.length === 0
+                    ? renderEmptyBox('activity', 'Belum ada aktivitas tercatat.')
+                    : `<div class="space-y-2.5">
+                        ${recentActs
+                          .map(
+                            (act) => `
+                          <div class="flex items-start gap-3 p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+                            <span class="w-2 h-2 rounded-full mt-1.5 shrink-0 ${
+                              act.type === 'income'
+                                ? 'bg-[#22C55E]'
+                                : act.type === 'expense'
+                                ? 'bg-[#EF4444]'
+                                : 'bg-[#8B5CF6]'
+                            }"></span>
+                            <div class="min-w-0 flex-1">
+                              <p class="text-xs text-white leading-snug">${escapeHTML(act.text)}</p>
+                              <span class="text-[10px] text-[#A1A1AA]">${escapeHTML(act.time)}</span>
+                            </div>
+                          </div>
+                        `
+                          )
+                          .join('')}
+                      </div>`
+                }
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Orders Summary -->
+          <div class="glass-card card-pad p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-base font-bold text-white">Ringkasan Pesanan Terakhir</h3>
+                <p class="text-xs text-[#A1A1AA]">Klik pesanan untuk melihat atau mengedit detail</p>
+              </div>
+              <button type="button" id="dashSeeAllOrders" class="btn-press text-xs font-semibold text-[#A78BFA] hover:text-white flex items-center gap-1 cursor-pointer">
+                <span>Lihat Galeri</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            ${
+              recentOrders.length === 0
+                ? renderEmptyBox('package-open', 'Belum ada pesanan joki. Klik "Order Joki" untuk menambah.')
+                : `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    ${recentOrders
+                      .map(
+                        (ord) => `
+                      <div data-open-order="${ord.id}" class="btn-press flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] cursor-pointer transition">
+                        <div class="min-w-0">
+                          <div class="flex items-center gap-2">
+                            <span class="text-sm font-bold text-white truncate">${escapeHTML(ord.customerName)}</span>
+                            ${renderStatusBadge(ord.status)}
+                          </div>
+                          <p class="text-xs text-[#A1A1AA] truncate mt-0.5">${escapeHTML(ord.gameName)} • ${escapeHTML(ord.serviceName)}</p>
+                          <p class="text-[11px] text-[#A1A1AA]/80 mt-0.5">${formatDateID(ord.orderDate)} • ${escapeHTML(ord.socialUsername)}</p>
+                        </div>
+                        <div class="text-right shrink-0">
+                          <div class="text-sm font-extrabold text-[#A78BFA]">${formatRupiah(ord.price)}</div>
+                          <div class="text-[10px] ${ord.paymentConfirmed ? 'text-[#22C55E]' : 'text-[#A1A1AA]'}">
+                            ${ord.paymentConfirmed ? 'Lunas' : 'Belum Lunas'}
+                          </div>
+                        </div>
+                      </div>
+                    `
+                      )
+                      .join('')}
+                  </div>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function bindDashboardEvents() {
+      document.querySelectorAll('.dash-period-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          chartPeriod = btn.dataset.period;
+          document.querySelectorAll('.dash-period-btn').forEach((b) => {
+            const isAct = b.dataset.period === chartPeriod;
+            b.className = `dash-period-btn btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer ${
+              isAct ? 'btn-neon' : 'text-[#A1A1AA] hover:text-white'
+            }`;
+          });
+          document.getElementById('dashboardChartBox').innerHTML = buildCashflowSVG(chartPeriod);
+        });
+      });
+
+      document.querySelectorAll('[data-open-order]').forEach((el) => {
+        el.addEventListener('click', () => openOrderModal(el.dataset.openOrder));
+      });
+
+      const seeAll = document.getElementById('dashSeeAllOrders');
+      if (seeAll) seeAll.addEventListener('click', () => switchTab('gallery'));
+    }
+
+    function buildCashflowSVG(period) {
+      const buckets = getBucketsForPeriod(period);
+      const maxVal = Math.max(
+        100000,
+        ...buckets.map((b) => Math.max(b.income, b.expense))
+      );
+
+      const width = 560;
+      const height = 215;
+      const padLeft = 16;
+      const padRight = 16;
+      const padTop = 18;
+      const padBottom = 34;
+      const plotW = width - padLeft - padRight;
+      const plotH = height - padTop - padBottom;
+      const groupW = plotW / buckets.length;
+      const barW = Math.min(18, Math.max(8, groupW * 0.28));
+
+      let barsSVG = '';
+      buckets.forEach((b, i) => {
+        const cx = padLeft + i * groupW + groupW / 2;
+        const incH = Math.round((b.income / maxVal) * plotH);
+        const expH = Math.round((b.expense / maxVal) * plotH);
+
+        const incY = padTop + plotH - incH;
+        const expY = padTop + plotH - expH;
+
+        barsSVG += `
+          <g>
+            <rect x="${(cx - barW - 2).toFixed(1)}" y="${incY}" width="${barW}" height="${incH}" rx="4" fill="#22C55E" opacity="0.9">
+              <title>${escapeXML(b.label)} - Pemasukan: ${formatRupiah(b.income)}</title>
+            </rect>
+            <rect x="${(cx + 2).toFixed(1)}" y="${expY}" width="${barW}" height="${expH}" rx="4" fill="#EF4444" opacity="0.85">
+              <title>${escapeXML(b.label)} - Pengeluaran: ${formatRupiah(b.expense)}</title>
+            </rect>
+            <text x="${cx}" y="${height - 10}" text-anchor="middle" fill="#A1A1AA" font-size="10" font-weight="600">${escapeXML(b.label)}</text>
+          </g>
+        `;
+      });
+
+      return `
+        <svg viewBox="0 0 ${width} ${height}" class="w-full min-w-[420px] h-auto select-none">
+          <line x1="${padLeft}" y1="${padTop + plotH}" x2="${width - padRight}" y2="${padTop + plotH}" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <line x1="${padLeft}" y1="${padTop + plotH / 2}" x2="${width - padRight}" y2="${padTop + plotH / 2}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" stroke-width="1"/>
+          ${barsSVG}
+        </svg>
+      `;
+    }
+
+    function getBucketsForPeriod(period) {
+      const now = new Date();
+      if (period === 'harian') {
+        const arr = [];
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date(now);
+          d.setDate(now.getDate() - i);
+          const iso = d.toISOString().slice(0, 10);
+          const label = d.toLocaleDateString('id-ID', { weekday: 'short' });
+          const inc = sumTx((t) => t.type === 'income' && t.date === iso);
+          const exp = sumTx((t) => t.type === 'expense' && t.date === iso);
+          arr.push({ label, income: inc, expense: exp });
+        }
+        return arr;
+      }
+
+      if (period === 'mingguan') {
+        const arr = [];
+        for (let w = 3; w >= 0; w--) {
+          const end = new Date(now);
+          end.setDate(now.getDate() - w * 7);
+          const start = new Date(end);
+          start.setDate(end.getDate() - 6);
+          const sISO = start.toISOString().slice(0, 10);
+          const eISO = end.toISOString().slice(0, 10);
+          const inc = sumTx((t) => t.type === 'income' && t.date >= sISO && t.date <= eISO);
+          const exp = sumTx((t) => t.type === 'expense' && t.date >= sISO && t.date <= eISO);
+          arr.push({ label: `Mgg ${4 - w}`, income: inc, expense: exp });
+        }
+        return arr;
+      }
+
+      if (period === 'tahunan') {
+        const yr = String(now.getFullYear());
+        const prevYr = String(now.getFullYear() - 1);
+        return [
+          {
+            label: prevYr,
+            income: sumTx((t) => t.type === 'income' && t.date && t.date.startsWith(prevYr)),
+            expense: sumTx((t) => t.type === 'expense' && t.date && t.date.startsWith(prevYr)),
+          },
+          {
+            label: yr,
+            income: sumTx((t) => t.type === 'income' && t.date && t.date.startsWith(yr)),
+            expense: sumTx((t) => t.type === 'expense' && t.date && t.date.startsWith(yr)),
+          },
+        ];
+      }
+
+      // Default: bulanan (last 6 months)
+      const arr = [];
+      for (let m = 5; m >= 0; m--) {
+        const d = new Date(now.getFullYear(), now.getMonth() - m, 1);
+        const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        const label = d.toLocaleDateString('id-ID', { month: 'short' });
+        const inc = sumTx((t) => t.type === 'income' && t.date && t.date.startsWith(ym));
+        const exp = sumTx((t) => t.type === 'expense' && t.date && t.date.startsWith(ym));
+        arr.push({ label, income: inc, expense: exp });
+      }
+      return arr;
+    }
+
+    function sumTx(pred) {
+      return state.transactions.reduce((acc, t) => (pred(t) ? acc + (Number(t.amount) || 0) : acc), 0);
+    }
+
+    // 2. GALLERY / HASIL JOKI VIEW
+    function renderGalleryHTML() {
+      const filtered = state.orders.filter((o) => {
+        const q = galleryFilter.search.trim().toLowerCase();
+        const matchSearch =
+          !q ||
+          (o.customerName || '').toLowerCase().includes(q) ||
+          (o.socialUsername || '').toLowerCase().includes(q) ||
+          (o.gameName || '').toLowerCase().includes(q) ||
+          (o.serviceName || '').toLowerCase().includes(q);
+        const matchStatus = galleryFilter.status === 'Semua' || o.status === galleryFilter.status;
+        const matchDate = !galleryFilter.date || o.orderDate === galleryFilter.date;
+        return matchSearch && matchStatus && matchDate;
+      });
+
+      return `
+        <div class="space-y-4">
+          <div class="glass-card card-pad p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-lg font-extrabold text-white">Penyimpanan Hasil Joki</h3>
+                <p class="text-xs text-[#A1A1AA]">Galeri digital bukti hasil joki, data pelanggan, & status pesanan</p>
+              </div>
+              <button type="button" id="openNewOrderBtn" class="btn-press btn-neon px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                <span>Tambah Pesanan & Hasil</span>
+              </button>
+            </div>
+
+            <!-- Search & Filters -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="relative">
+                <input
+                  id="gallerySearchInput"
+                  type="text"
+                  value="${escapeHTML(galleryFilter.search)}"
+                  placeholder="Cari nama pelanggan / @username..."
+                  class="glass-input"
+                />
+              </div>
+              <select id="galleryStatusSelect" class="glass-input">
+                ${['Semua', 'Menunggu', 'Dalam proses', 'Selesai', 'Dibatalkan']
+                  .map((st) => `<option value="${st}" ${galleryFilter.status === st ? 'selected' : ''}>Status: ${st}</option>`)
+                  .join('')}
+              </select>
+              <div class="flex gap-2">
+                <input
+                  id="galleryDateInput"
+                  type="date"
+                  value="${escapeHTML(galleryFilter.date)}"
+                  class="glass-input"
+                />
+                ${
+                  galleryFilter.date
+                    ? `<button type="button" id="clearGalleryDate" class="btn-press glass-pill px-3 rounded-xl text-xs text-[#A1A1AA] hover:text-white cursor-pointer">Reset</button>`
+                    : ''
+                }
+              </div>
+            </div>
+          </div>
+
+          ${
+            filtered.length === 0
+              ? renderEmptyBox('image-off', 'Tidak ada data hasil joki yang cocok dengan filter saat ini.')
+              : `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  ${filtered.map((ord) => renderOrderGalleryCard(ord)).join('')}
+                </div>`
+          }
+        </div>
+      `;
+    }
+
+    function renderOrderGalleryCard(ord) {
+      const photos = Array.isArray(ord.photos) ? ord.photos : [];
+      const cover = photos[0] || makeSampleProofSVG(ord.gameName || 'JOKI', ord.status || 'Order', '#8B5CF6', '#6366F1');
+      const socIcon = getSocialIconName(ord.socialType);
+
+      return `
+        <div class="glass-card glass-hover flex flex-col justify-between">
+          <div>
+            <div class="relative h-44 w-full bg-[#0B0D14] overflow-hidden group cursor-pointer" data-preview-order="${ord.id}">
+              <img src="${cover}" alt="Hasil ${escapeHTML(ord.customerName)}" class="w-full h-full object-cover transition duration-300 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#08090D]/90 via-transparent to-transparent"></div>
+              <div class="absolute top-2.5 left-2.5">${renderStatusBadge(ord.status)}</div>
+              <div class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-white flex items-center gap-1">
+                <i data-lucide="camera" class="w-3 h-3 text-[#A78BFA]"></i>
+                <span>${photos.length} foto</span>
+              </div>
+              <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-[#A78BFA] truncate">${escapeHTML(ord.gameName)}</span>
+                <span class="text-[11px] text-[#D4D4D8]">${formatDateID(ord.orderDate)}</span>
+              </div>
+            </div>
+
+            <div class="p-4">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h4 class="text-base font-bold text-white truncate">${escapeHTML(ord.customerName)}</h4>
+                  <p class="text-xs text-[#A1A1AA] truncate">${escapeHTML(ord.serviceName)}</p>
+                </div>
+                <div class="text-sm font-extrabold text-[#22C55E] shrink-0">${formatRupiah(ord.price)}</div>
+              </div>
+
+              <div class="mt-3 pt-3 border-t border-white/[0.07] flex items-center justify-between gap-2 text-xs text-[#A1A1AA]">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <i data-lucide="${socIcon}" class="w-3.5 h-3.5 text-[#A78BFA] shrink-0"></i>
+                  <span class="truncate">${escapeHTML(ord.socialType)}: ${escapeHTML(ord.socialUsername)}</span>
+                </div>
+                <span class="text-[10px] px-2 py-0.5 rounded-md ${
+                  ord.paymentConfirmed ? 'bg-[#22C55E]/15 text-[#22C55E]' : 'bg-white/[0.06] text-[#A1A1AA]'
+                }">
+                  ${ord.paymentConfirmed ? 'Kas Tercatat' : 'Belum Kas'}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-4 pb-4 flex items-center gap-2">
+            <button type="button" data-edit-order="${ord.id}" class="btn-press flex-1 py-2 rounded-xl text-xs font-semibold glass-pill text-white hover:border-[#A78BFA]/50 flex items-center justify-center gap-1.5 cursor-pointer">
+              <i data-lucide="pencil" class="w-3.5 h-3.5 text-[#A78BFA]"></i>
+              <span>Edit</span>
+            </button>
+            <button type="button" data-delete-order="${ord.id}" class="btn-press py-2 px-3 rounded-xl text-xs font-semibold bg-[#EF4444]/15 text-[#EF4444] border border-[#EF4444]/25 hover:bg-[#EF4444]/25 flex items-center justify-center cursor-pointer" title="Hapus">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindGalleryEvents() {
+      document.getElementById('openNewOrderBtn')?.addEventListener('click', () => openOrderModal(null));
+
+      document.getElementById('gallerySearchInput')?.addEventListener('input', (e) => {
+        galleryFilter.search = e.target.value;
+        renderActiveView();
+        const inp = document.getElementById('gallerySearchInput');
+        if (inp) {
+          inp.focus();
+          inp.setSelectionRange(inp.value.length, inp.value.length);
+        }
+      });
+
+      document.getElementById('galleryStatusSelect')?.addEventListener('change', (e) => {
+        galleryFilter.status = e.target.value;
+        renderActiveView();
+      });
+
+      document.getElementById('galleryDateInput')?.addEventListener('change', (e) => {
+        galleryFilter.date = e.target.value;
+        renderActiveView();
+      });
+
+      document.getElementById('clearGalleryDate')?.addEventListener('click', () => {
+        galleryFilter.date = '';
+        renderActiveView();
+      });
+
+      document.querySelectorAll('[data-preview-order]').forEach((el) => {
+        el.addEventListener('click', () => openOrderLightbox(el.dataset.previewOrder));
+      });
+
+      document.querySelectorAll('[data-edit-order]').forEach((btn) => {
+        btn.addEventListener('click', () => openOrderModal(btn.dataset.editOrder));
+      });
+
+      document.querySelectorAll('[data-delete-order]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.deleteOrder;
+          const ord = state.orders.find((o) => o.id === id);
+          openConfirm({
+            title: 'Hapus Data Pesanan & Hasil?',
+            message: `Pesanan "${ord ? ord.customerName : id}" beserta transaksi pemasukan otomatis terkait akan dihapus permanen.`,
+            onConfirm: () => {
+              state.orders = state.orders.filter((o) => o.id !== id);
+              state.transactions = state.transactions.filter((t) => t.linkedOrderId !== id);
+              addActivity(`Menghapus pesanan ${ord ? ord.customerName : ''}`, 'order');
+              saveState('Pesanan berhasil dihapus');
+              renderActiveView();
+            },
+          });
+        });
+      });
+    }
+
+    function openOrderModal(orderId) {
+      const existing = orderId ? state.orders.find((o) => o.id === orderId) : null;
+      const draftPhotos = existing && Array.isArray(existing.photos) ? [...existing.photos] : [];
+      const today = new Date().toISOString().slice(0, 10);
+
+      openModal({
+        title: existing ? 'Edit Pesanan & Hasil Joki' : 'Tambah Pesanan & Hasil Joki',
+        bodyHTML: `
+          <form id="orderForm" class="space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Nama Pelanggan *</label>
+                <input name="customerName" type="text" required value="${escapeHTML(existing?.customerName || '')}" placeholder="Contoh: Budi Santoso" class="glass-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Identitas Pelanggan (ID / UID)</label>
+                <input name="customerIdentity" type="text" value="${escapeHTML(existing?.customerIdentity || '')}" placeholder="Contoh: ID 12345678 (1234)" class="glass-input" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Jenis Media Sosial</label>
+                <select name="socialType" class="glass-input">
+                  ${['WhatsApp', 'Instagram', 'TikTok', 'Facebook', 'Discord', 'Lainnya']
+                    .map((s) => `<option value="${s}" ${existing?.socialType === s ? 'selected' : ''}>${s}</option>`)
+                    .join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Nama Akun Medsos</label>
+                <input name="socialName" type="text" value="${escapeHTML(existing?.socialName || '')}" placeholder="Nama tampilan akun" class="glass-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Username Medsos *</label>
+                <input name="socialUsername" type="text" required value="${escapeHTML(existing?.socialUsername || '')}" placeholder="@username / nomor" class="glass-input" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Nama Game *</label>
+                <input name="gameName" type="text" required value="${escapeHTML(existing?.gameName || '')}" placeholder="Mobile Legends, Genshin, dll." class="glass-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Nama Layanan Joki *</label>
+                <input name="serviceName" type="text" required value="${escapeHTML(existing?.serviceName || '')}" placeholder="Push Rank, Quest, Eksplorasi..." class="glass-input" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Harga Jasa (Rp) *</label>
+                <input name="price" type="number" min="0" step="1000" required value="${existing?.price ?? ''}" placeholder="50000" class="glass-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Tanggal Pesanan</label>
+                <input name="orderDate" type="date" value="${escapeHTML(existing?.orderDate || today)}" class="glass-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Status Pesanan</label>
+                <select name="status" class="glass-input">
+                  ${['Menunggu', 'Dalam proses', 'Selesai', 'Dibatalkan']
+                    .map((st) => `<option value="${st}" ${existing?.status === st ? 'selected' : ''}>${st}</option>`)
+                    .join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-[#8B5CF6]/10 border border-[#8B5CF6]/25 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-white">Konfirmasi Pembayaran (Masuk Kas Otomatis)</div>
+                <div class="text-[11px] text-[#A1A1AA]">Status "Selesai" juga otomatis mencatat pemasukan tanpa duplikasi</div>
+              </div>
+              <input id="orderPaymentConfirmed" name="paymentConfirmed" type="checkbox" ${
+                existing?.paymentConfirmed || existing?.status === 'Selesai' ? 'checked' : ''
+              } class="w-5 h-5 accent-[#8B5CF6] rounded cursor-pointer" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Catatan Tambahan</label>
+              <textarea name="notes" rows="2" placeholder="Catatan login, request khusus, dll." class="glass-input">${escapeHTML(existing?.notes || '')}</textarea>
+            </div>
+
+            <!-- Multi-Photo Upload & Preview -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-xs font-semibold text-[#A1A1AA]">Foto Hasil Joki (Bisa lebih dari 1 foto)</label>
+                <label class="btn-press glass-pill px-3 py-1.5 rounded-xl text-xs font-semibold text-[#A78BFA] flex items-center gap-1.5 cursor-pointer">
+                  <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                  <span>Pilih Foto</span>
+                  <input id="orderPhotosInput" type="file" accept="image/*" multiple class="hidden" />
+                </label>
+              </div>
+              <div id="orderPhotoPreviewGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 mt-2"></div>
+            </div>
+
+            <div class="pt-3 flex items-center justify-end gap-2 border-t border-white/10">
+              <button type="button" id="cancelOrderModalBtn" class="btn-press px-4 py-2.5 rounded-xl text-xs font-semibold glass-pill text-[#A1A1AA] hover:text-white cursor-pointer">
+                Batal
+              </button>
+              <button type="submit" class="btn-press btn-neon px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
+                Simpan Pesanan
+              </button>
+            </div>
+          </form>
+        `,
+        onMount: () => {
+          lucide.createIcons();
+          const grid = document.getElementById('orderPhotoPreviewGrid');
+
+          function renderThumbs() {
+            if (!draftPhotos.length) {
+              grid.innerHTML = `<div class="col-span-full text-xs text-[#A1A1AA] bg-white/[0.03] border border-dashed border-white/15 rounded-xl p-3 text-center">Belum ada foto hasil joki dipilih</div>`;
+              return;
+            }
+            grid.innerHTML = draftPhotos
+              .map(
+                (src, idx) => `
+              <div class="relative aspect-video rounded-xl overflow-hidden border border-white/15 bg-[#08090D]">
+                <img src="${src}" alt="Preview ${idx + 1}" class="w-full h-full object-cover" />
+                <button type="button" data-remove-photo="${idx}" class="btn-press absolute top-1 right-1 w-6 h-6 rounded-full bg-black/75 text-white flex items-center justify-center text-xs cursor-pointer">
+                  <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            `
+              )
+              .join('');
+            lucide.createIcons();
+            grid.querySelectorAll('[data-remove-photo]').forEach((b) => {
+              b.addEventListener('click', () => {
+                draftPhotos.splice(Number(b.dataset.removePhoto), 1);
+                renderThumbs();
+              });
+            });
+          }
+
+          renderThumbs();
+
+          document.getElementById('orderPhotosInput')?.addEventListener('change', async (e) => {
+            const files = Array.from(e.target.files || []);
+            for (const file of files) {
+              const dataUrl = await readFileAsDataURL(file);
+              if (dataUrl) draftPhotos.push(dataUrl);
+            }
+            renderThumbs();
+            e.target.value = '';
+          });
+
+          document.getElementById('cancelOrderModalBtn')?.addEventListener('click', closeModal);
+
+          document.getElementById('orderForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const customerName = String(fd.get('customerName') || '').trim();
+            const gameName = String(fd.get('gameName') || '').trim();
+            const serviceName = String(fd.get('serviceName') || '').trim();
+            const socialUsername = String(fd.get('socialUsername') || '').trim();
+            const price = Number(fd.get('price'));
+
+            if (!customerName || !gameName || !serviceName || !socialUsername || isNaN(price) || price < 0) {
+              showToast('Lengkapi field wajib dan pastikan harga valid', 'error');
+              return;
+            }
+
+            const status = String(fd.get('status') || 'Menunggu');
+            const paymentConfirmed = Boolean(fd.get('paymentConfirmed')) || status === 'Selesai';
+
+            const record = {
+              id: existing ? existing.id : 'ord-' + Date.now(),
+              customerName,
+              customerIdentity: String(fd.get('customerIdentity') || '').trim(),
+              socialName: String(fd.get('socialName') || '').trim(),
+              socialUsername,
+              socialType: String(fd.get('socialType') || 'WhatsApp'),
+              gameName,
+              serviceName,
+              price,
+              orderDate: String(fd.get('orderDate') || today),
+              status,
+              paymentConfirmed,
+              notes: String(fd.get('notes') || '').trim(),
+              photos: draftPhotos,
+              createdAt: existing ? existing.createdAt : Date.now(),
+            };
+
+            if (existing) {
+              const idx = state.orders.findIndex((o) => o.id === existing.id);
+              state.orders[idx] = record;
+              addActivity(`Memperbarui pesanan ${customerName} (${status})`, 'order');
+            } else {
+              state.orders.unshift(record);
+              addActivity(`Pesanan baru ${customerName} — ${serviceName}`, 'order');
+            }
+
+            syncOrderToFinance(record);
+            await saveState(existing ? 'Pesanan berhasil diperbarui' : 'Pesanan baru tersimpan');
+            closeModal();
+            renderActiveView();
+          });
+        },
+      });
+    }
+
+    function openOrderLightbox(orderId) {
+      const ord = state.orders.find((o) => o.id === orderId);
+      if (!ord) return;
+      const photos = Array.isArray(ord.photos) && ord.photos.length
+        ? ord.photos
+        : [makeSampleProofSVG(ord.gameName, ord.serviceName, '#8B5CF6', '#6366F1')];
+
+      openModal({
+        title: `Hasil Joki — ${ord.customerName}`,
+        bodyHTML: `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#A1A1AA]">
+              <span>${escapeHTML(ord.gameName)} • ${escapeHTML(ord.serviceName)}</span>
+              ${renderStatusBadge(ord.status)}
+            </div>
+
+            <div id="lightboxMainWrap" class="rounded-2xl overflow-hidden bg-[#08090D] border border-white/10">
+              <img id="lightboxMainImg" src="${photos[0]}" alt="Bukti Hasil" class="w-full max-h-[60vh] object-contain mx-auto" />
+            </div>
+
+            ${
+              photos.length > 1
+                ? `<div class="flex gap-2 overflow-x-auto pb-1">
+                    ${photos
+                      .map(
+                        (p, i) => `
+                      <img src="${p}" data-lb-thumb="${i}" class="w-20 h-14 rounded-xl object-cover border ${
+                          i === 0 ? 'border-[#A78BFA]' : 'border-white/15 opacity-70'
+                        } cursor-pointer shrink-0" />
+                    `
+                      )
+                      .join('')}
+                  </div>`
+                : ''
+            }
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.08] text-xs">
+              <div><span class="text-[#A1A1AA]">Pelanggan:</span> <span class="font-semibold text-white">${escapeHTML(ord.customerName)}</span></div>
+              <div><span class="text-[#A1A1AA]">Identitas:</span> <span class="font-semibold text-white">${escapeHTML(ord.customerIdentity || '-')}</span></div>
+              <div><span class="text-[#A1A1AA]">Medsos:</span> <span class="font-semibold text-white">${escapeHTML(ord.socialType)} (${escapeHTML(ord.socialUsername)})</span></div>
+              <div><span class="text-[#A1A1AA]">Harga Jasa:</span> <span class="font-bold text-[#22C55E]">${formatRupiah(ord.price)}</span></div>
+              <div class="sm:col-span-2"><span class="text-[#A1A1AA]">Catatan:</span> <span class="text-white">${escapeHTML(ord.notes || '-')}</span></div>
+            </div>
+
+            <div class="flex justify-end gap-2">
+              <button type="button" id="lbEditBtn" class="btn-press btn-neon px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">Edit Data</button>
+            </div>
+          </div>
+        `,
+        onMount: () => {
+          const mainImg = document.getElementById('lightboxMainImg');
+          document.querySelectorAll('[data-lb-thumb]').forEach((thumb) => {
+            thumb.addEventListener('click', () => {
+              const idx = Number(thumb.dataset.lbThumb);
+              mainImg.src = photos[idx];
+              document.querySelectorAll('[data-lb-thumb]').forEach((t, j) => {
+                t.classList.toggle('border-[#A78BFA]', j === idx);
+                t.classList.toggle('opacity-70', j !== idx);
+              });
+            });
+          });
+          document.getElementById('lbEditBtn')?.addEventListener('click', () => {
+            closeModal();
+            openOrderModal(ord.id);
+          });
+        },
+      });
+    }
+
+    // 3. FINANCE / KEUANGAN VIEW
+    function renderFinanceHTML() {
+      const s = computeFinancialSummary();
+      const filteredTx = state.transactions.filter((t) => {
+        const q = financeFilter.search.trim().toLowerCase();
+        const matchSearch =
+          !q ||
+          (t.title || '').toLowerCase().includes(q) ||
+          (t.partyName || '').toLowerCase().includes(q) ||
+          (t.categoryOrMethod || '').toLowerCase().includes(q);
+        const matchType = financeFilter.type === 'all' || t.type === financeFilter.type;
+        const matchFrom = !financeFilter.dateFrom || t.date >= financeFilter.dateFrom;
+        const matchTo = !financeFilter.dateTo || t.date <= financeFilter.dateTo;
+        const matchMonth = !financeFilter.month || (t.date && t.date.startsWith(financeFilter.month));
+        return matchSearch && matchType && matchFrom && matchTo && matchMonth;
+      });
+
+      const monthlyReport = buildMonthlyReport();
+
+      return `
+        <div class="space-y-4">
+          <!-- Financial Summary Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+            <div class="glass-card card-pad p-4">
+              <div class="text-xs text-[#A1A1AA] mb-1">Total Uang Masuk</div>
+              <div class="text-xl sm:text-2xl font-extrabold text-[#22C55E]">${formatRupiah(s.totalIncome)}</div>
+            </div>
+            <div class="glass-card card-pad p-4">
+              <div class="text-xs text-[#A1A1AA] mb-1">Total Uang Keluar</div>
+              <div class="text-xl sm:text-2xl font-extrabold text-[#EF4444]">${formatRupiah(s.totalExpense)}</div>
+            </div>
+            <div class="glass-card card-pad p-4">
+              <div class="text-xs text-[#A1A1AA] mb-1">Saldo Bersih</div>
+              <div class="text-xl sm:text-2xl font-extrabold ${s.netBalance >= 0 ? 'text-white' : 'text-[#EF4444]'}">${formatRupiah(s.netBalance)}</div>
+            </div>
+          </div>
+
+          <!-- Action Buttons + Custom Expense Categories -->
+          <div class="glass-card card-pad p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+              <div>
+                <h3 class="text-lg font-extrabold text-white">Manajemen Keuangan</h3>
+                <p class="text-xs text-[#A1A1AA]">Pemasukan & pengeluaran otomatis tanpa perhitungan ganda</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="addIncomeBtn" class="btn-press px-3.5 py-2.5 rounded-xl text-xs font-bold bg-[#22C55E]/20 text-[#22C55E] border border-[#22C55E]/40 hover:bg-[#22C55E]/30 flex items-center gap-1.5 cursor-pointer">
+                  <i data-lucide="arrow-down-left" class="w-4 h-4"></i>
+                  <span>Tambah Pemasukan</span>
+                </button>
+                <button type="button" id="addExpenseBtn" class="btn-press px-3.5 py-2.5 rounded-xl text-xs font-bold bg-[#EF4444]/20 text-[#EF4444] border border-[#EF4444]/40 hover:bg-[#EF4444]/30 flex items-center gap-1.5 cursor-pointer">
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  <span>Tambah Pengeluaran</span>
+                </button>
+                <button type="button" id="manageCategoriesBtn" class="btn-press glass-pill px-3.5 py-2.5 rounded-xl text-xs font-semibold text-[#A78BFA] flex items-center gap-1.5 cursor-pointer">
+                  <i data-lucide="tags" class="w-4 h-4"></i>
+                  <span>Kategori</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-2 border-t border-white/[0.08]">
+              <input id="finSearchInput" type="text" value="${escapeHTML(financeFilter.search)}" placeholder="Cari transaksi / nama..." class="glass-input lg:col-span-2" />
+              <select id="finTypeSelect" class="glass-input">
+                <option value="all" ${financeFilter.type === 'all' ? 'selected' : ''}>Semua Jenis</option>
+                <option value="income" ${financeFilter.type === 'income' ? 'selected' : ''}>Pemasukan (Hijau)</option>
+                <option value="expense" ${financeFilter.type === 'expense' ? 'selected' : ''}>Pengeluaran (Merah)</option>
+              </select>
+              <input id="finMonthInput" type="month" value="${escapeHTML(financeFilter.month)}" class="glass-input" title="Filter Bulan" />
+              <div class="flex gap-1.5">
+                <input id="finDateFrom" type="date" value="${escapeHTML(financeFilter.dateFrom)}" class="glass-input" title="Dari Tanggal" />
+                <input id="finDateTo" type="date" value="${escapeHTML(financeFilter.dateTo)}" class="glass-input" title="Sampai Tanggal" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart + Monthly Report -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="glass-card card-pad p-4 sm:p-5 lg:col-span-7">
+              <h4 class="text-base font-bold text-white mb-1">Grafik Keuangan</h4>
+              <p class="text-xs text-[#A1A1AA] mb-3">Visualisasi arus masuk dan keluar</p>
+              ${buildCashflowSVG('bulanan')}
+            </div>
+
+            <div class="glass-card card-pad p-4 sm:p-5 lg:col-span-5">
+              <h4 class="text-base font-bold text-white mb-1">Laporan Bulanan</h4>
+              <p class="text-xs text-[#A1A1AA] mb-3">Rekap bersih per bulan</p>
+              <div class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                ${monthlyReport
+                  .map(
+                    (m) => `
+                  <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.07] flex items-center justify-between gap-2">
+                    <div>
+                      <div class="text-xs font-bold text-white">${escapeHTML(m.monthLabel)}</div>
+                      <div class="text-[11px] text-[#22C55E]">+${formatRupiah(m.income)} • <span class="text-[#EF4444]">-${formatRupiah(m.expense)}</span></div>
+                    </div>
+                    <div class="text-xs font-extrabold ${m.net >= 0 ? 'text-[#A78BFA]' : 'text-[#EF4444]'}">
+                      ${formatRupiah(m.net)}
+                    </div>
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Transaction History -->
+          <div class="glass-card card-pad p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="text-base font-bold text-white">Riwayat Transaksi (${filteredTx.length})</h4>
+            </div>
+
+            ${
+              filteredTx.length === 0
+                ? renderEmptyBox('receipt', 'Belum ada transaksi yang sesuai dengan filter.')
+                : `<div class="space-y-2.5">
+                    ${filteredTx
+                      .map((tx) => {
+                        const isInc = tx.type === 'income';
+                        return `
+                        <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                          <div class="flex items-start gap-3 min-w-0">
+                            <div class="w-9 h-9 rounded-xl shrink-0 flex items-center justify-center ${
+                              isInc ? 'bg-[#22C55E]/15 text-[#22C55E]' : 'bg-[#EF4444]/15 text-[#EF4444]'
+                            }">
+                              <i data-lucide="${isInc ? 'arrow-down-left' : 'arrow-up-right'}" class="w-4 h-4"></i>
+                            </div>
+                            <div class="min-w-0">
+                              <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-sm font-bold text-white truncate">${escapeHTML(tx.title)}</span>
+                                ${
+                                  tx.linkedOrderId
+                                    ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-[#8B5CF6]/20 text-[#A78BFA] font-semibold">Auto-Order</span>`
+                                    : ''
+                                }
+                              </div>
+                              <p class="text-xs text-[#A1A1AA] truncate">
+                                ${escapeHTML(tx.partyName || '-')} • ${escapeHTML(tx.categoryOrMethod)} • ${formatDateID(tx.date)}
+                              </p>
+                              ${tx.notes ? `<p class="text-[11px] text-[#A1A1AA]/80 mt-0.5">${escapeHTML(tx.notes)}</p>` : ''}
+                            </div>
+                          </div>
+
+                          <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                            <div class="text-right">
+                              <div class="text-sm font-extrabold ${isInc ? 'text-[#22C55E]' : 'text-[#EF4444]'}">
+                                ${isInc ? '+' : '-'} ${formatRupiah(tx.amount)}
+                              </div>
+                              <div class="text-[10px] text-[#A1A1AA]">${escapeHTML(tx.paymentStatus || 'Lunas')}</div>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                              <button type="button" data-edit-tx="${tx.id}" class="btn-press p-2 rounded-xl glass-pill text-white hover:border-[#A78BFA]/50 cursor-pointer" title="Edit">
+                                <i data-lucide="pencil" class="w-3.5 h-3.5 text-[#A78BFA]"></i>
+                              </button>
+                              <button type="button" data-del-tx="${tx.id}" class="btn-press p-2 rounded-xl bg-[#EF4444]/15 text-[#EF4444] border border-[#EF4444]/25 cursor-pointer" title="Hapus">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      `;
+                      })
+                      .join('')}
+                  </div>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function buildMonthlyReport() {
+      const map = new Map();
+      for (const t of state.transactions) {
+        const ym = (t.date || '').slice(0, 7) || 'Lainnya';
+        if (!map.has(ym)) map.set(ym, { ym, income: 0, expense: 0 });
+        const entry = map.get(ym);
+        if (t.type === 'income') entry.income += Number(t.amount) || 0;
+        else entry.expense += Number(t.amount) || 0;
+      }
+
+      return Array.from(map.values())
+        .sort((a, b) => b.ym.localeCompare(a.ym))
+        .map((m) => {
+          let monthLabel = m.ym;
+          if (/^\d{4}-\d{2}$/.test(m.ym)) {
+            const [y, mo] = m.ym.split('-');
+            const d = new Date(Number(y), Number(mo) - 1, 1);
+            monthLabel = d.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+          }
+          return { ...m, monthLabel, net: m.income - m.expense };
+        });
+    }
+
+    function bindFinanceEvents() {
+      document.getElementById('addIncomeBtn')?.addEventListener('click', () => openTransactionModal('income', null));
+      document.getElementById('addExpenseBtn')?.addEventListener('click', () => openTransactionModal('expense', null));
+      document.getElementById('manageCategoriesBtn')?.addEventListener('click', openCategoriesModal);
+
+      const rebindKeepFocus = (id, cb) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', (e) => {
+          cb(e.target.value);
+          renderActiveView();
+          const next = document.getElementById(id);
+          if (next && next.type === 'text') {
+            next.focus();
+            next.setSelectionRange(next.value.length, next.value.length);
+          }
+        });
+      };
+
+      rebindKeepFocus('finSearchInput', (v) => (financeFilter.search = v));
+
+      document.getElementById('finTypeSelect')?.addEventListener('change', (e) => {
+        financeFilter.type = e.target.value;
+        renderActiveView();
+      });
+      document.getElementById('finMonthInput')?.addEventListener('change', (e) => {
+        financeFilter.month = e.target.value;
+        renderActiveView();
+      });
+      document.getElementById('finDateFrom')?.addEventListener('change', (e) => {
+        financeFilter.dateFrom = e.target.value;
+        renderActiveView();
+      });
+      document.getElementById('finDateTo')?.addEventListener('change', (e) => {
+        financeFilter.dateTo = e.target.value;
+        renderActiveView();
+      });
+
+      document.querySelectorAll('[data-edit-tx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tx = state.transactions.find((t) => t.id === btn.dataset.editTx);
+          if (tx) openTransactionModal(tx.type, tx);
+        });
+      });
+
+      document.querySelectorAll('[data-del-tx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.delTx;
+          const tx = state.transactions.find((t) => t.id === id);
+          openConfirm({
+            title: 'Hapus Transaksi?',
+            message: `Transaksi "${tx ? tx.title : id}" (${formatRupiah(tx?.amount || 0)}) akan dihapus.`,
+            onConfirm: () => {
+              state.transactions = state.transactions.filter((t) => t.id !== id);
+              addActivity(`Menghapus transaksi ${tx ? tx.title : ''}`, tx?.type || 'expense');
+              saveState('Transaksi dihapus');
+              renderActiveView();
+            },
+          });
+        });
+      });
+    }
+
+    function openTransactionModal(type, existing) {
+      const isIncome = type === 'income';
+      const today = new Date().toISOString().slice(0, 10);
+
+      openModal({
+        title: existing
+          ? `Edit ${isIncome ? 'Pemasukan' : 'Pengeluaran'}`
+          : `Tambah ${isIncome ? 'Pemasukan' : 'Pengeluaran'}`,
+        bodyHTML: `
+          <form id="txForm" class="space-y-3.5">
+            ${
+              isIncome
+                ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Nama Pelanggan *</label>
+                  <input name="partyName" type="text" required value="${escapeHTML(existing?.partyName || '')}" placeholder="Nama pelanggan" class="glass-input" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Jenis Jasa *</label>
+                  <input name="title" type="text" required value="${escapeHTML(existing?.title || '')}" placeholder="Joki Rank / Topup / dll." class="glass-input" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Nominal Pembayaran (Rp) *</label>
+                  <input name="amount" type="number" min="1" step="500" required value="${existing?.amount ?? ''}" class="glass-input" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Metode Pembayaran</label>
+                  <select name="categoryOrMethod" class="glass-input">
+                    ${['QRIS', 'Transfer Bank', 'E-Wallet', 'Tunai']
+                      .map((m) => `<option value="${m}" ${existing?.categoryOrMethod === m ? 'selected' : ''}>${m}</option>`)
+                      .join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Status Pembayaran</label>
+                  <select name="paymentStatus" class="glass-input">
+                    ${['Lunas', 'DP / Cicilan', 'Pending']
+                      .map((st) => `<option value="${st}" ${existing?.paymentStatus === st ? 'selected' : ''}>${st}</option>`)
+                      .join('')}
+                  </select>
+                </div>
+              </div>
+            `
+                : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Nama Pengeluaran *</label>
+                  <input name="title" type="text" required value="${escapeHTML(existing?.title || '')}" placeholder="Contoh: Sewa VPS / Komisi" class="glass-input" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Kategori Pengeluaran</label>
+                  <select name="categoryOrMethod" class="glass-input">
+                    ${state.expenseCategories
+                      .map((c) => `<option value="${escapeHTML(c)}" ${existing?.categoryOrMethod === c ? 'selected' : ''}>${escapeHTML(c)}</option>`)
+                      .join('')}
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Nominal (Rp) *</label>
+                  <input name="amount" type="number" min="1" step="500" required value="${existing?.amount ?? ''}" class="glass-input" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Penerima / Keterangan Singkat</label>
+                  <input name="partyName" type="text" value="${escapeHTML(existing?.partyName || '')}" placeholder="Opsional" class="glass-input" />
+                </div>
+              </div>
+            `
+            }
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Tanggal</label>
+                <input name="date" type="date" value="${escapeHTML(existing?.date || today)}" class="glass-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Catatan</label>
+                <input name="notes" type="text" value="${escapeHTML(existing?.notes || '')}" placeholder="Catatan transaksi..." class="glass-input" />
+              </div>
+            </div>
+
+            <div class="pt-3 flex justify-end gap-2 border-t border-white/10">
+              <button type="button" id="cancelTxBtn" class="btn-press px-4 py-2.5 rounded-xl text-xs font-semibold glass-pill text-[#A1A1AA] cursor-pointer">Batal</button>
+              <button type="submit" class="btn-press btn-neon px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">Simpan</button>
+            </div>
+          </form>
+        `,
+        onMount: () => {
+          document.getElementById('cancelTxBtn')?.addEventListener('click', closeModal);
+          document.getElementById('txForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const title = String(fd.get('title') || '').trim();
+            const amount = Number(fd.get('amount'));
+            if (!title || isNaN(amount) || amount <= 0) {
+              showToast('Judul dan nominal transaksi wajib diisi dengan benar', 'error');
+              return;
+            }
+
+            const txData = {
+              id: existing ? existing.id : 'tx-' + Date.now(),
+              linkedOrderId: existing ? existing.linkedOrderId : null,
+              type,
+              title,
+              partyName: String(fd.get('partyName') || '').trim(),
+              categoryOrMethod: String(fd.get('categoryOrMethod') || (isIncome ? 'QRIS' : 'Lainnya')),
+              amount,
+              date: String(fd.get('date') || today),
+              paymentStatus: isIncome ? String(fd.get('paymentStatus') || 'Lunas') : 'Lunas',
+              notes: String(fd.get('notes') || '').trim(),
+              createdAt: existing ? existing.createdAt : Date.now(),
+            };
+
+            if (existing) {
+              const idx = state.transactions.findIndex((t) => t.id === existing.id);
+              state.transactions[idx] = txData;
+            } else {
+              state.transactions.unshift(txData);
+            }
+
+            addActivity(
+              `${existing ? 'Mengubah' : 'Mencatat'} ${isIncome ? 'pemasukan' : 'pengeluaran'} ${title} (${formatRupiah(amount)})`,
+              type
+            );
+            await saveState('Transaksi keuangan tersimpan');
+            closeModal();
+            renderActiveView();
+          });
+        },
+      });
+    }
+
+    function openCategoriesModal() {
+      openModal({
+        title: 'Kelola Kategori Pengeluaran',
+        bodyHTML: `
+          <div class="space-y-4">
+            <form id="addCatForm" class="flex gap-2">
+              <input id="newCatInput" type="text" required placeholder="Nama kategori baru..." class="glass-input" />
+              <button type="submit" class="btn-press btn-neon px-4 py-2.5 rounded-xl text-xs font-bold shrink-0 cursor-pointer">Tambah</button>
+            </form>
+            <div id="catListBox" class="space-y-2"></div>
+          </div>
+        `,
+        onMount: () => {
+          const listBox = document.getElementById('catListBox');
+
+          function drawCats() {
+            listBox.innerHTML = state.expenseCategories
+              .map(
+                (cat, idx) => `
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
+                <span class="text-xs font-semibold text-white">${escapeHTML(cat)}</span>
+                <div class="flex gap-1.5">
+                  <button type="button" data-rename-cat="${idx}" class="btn-press px-2.5 py-1 rounded-lg text-[11px] glass-pill text-[#A78BFA] cursor-pointer">Edit</button>
+                  ${
+                    state.expenseCategories.length > 1
+                      ? `<button type="button" data-del-cat="${idx}" class="btn-press px-2.5 py-1 rounded-lg text-[11px] bg-[#EF4444]/15 text-[#EF4444] cursor-pointer">Hapus</button>`
+                      : ''
+                  }
+                </div>
+              </div>
+            `
+              )
+              .join('');
+
+            listBox.querySelectorAll('[data-rename-cat]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const idx = Number(btn.dataset.renameCat);
+                const currentName = state.expenseCategories[idx];
+                openModal({
+                  title: 'Edit Nama Kategori',
+                  bodyHTML: `
+                    <form id="renameCatForm" class="space-y-3">
+                      <input id="renameCatField" type="text" required value="${escapeHTML(currentName)}" class="glass-input" />
+                      <div class="flex justify-end gap-2">
+                        <button type="submit" class="btn-press btn-neon px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">Simpan</button>
+                      </div>
+                    </form>
+                  `,
+                  onMount: () => {
+                    document.getElementById('renameCatForm')?.addEventListener('submit', async (ev) => {
+                      ev.preventDefault();
+                      const val = document.getElementById('renameCatField').value.trim();
+                      if (!val) return;
+                      state.expenseCategories[idx] = val;
+                      await saveState('Kategori diperbarui');
+                      closeModal();
+                      openCategoriesModal();
+                      renderActiveView();
+                    });
+                  },
+                });
+              });
+            });
+
+            listBox.querySelectorAll('[data-del-cat]').forEach((btn) => {
+              btn.addEventListener('click', async () => {
+                const idx = Number(btn.dataset.delCat);
+                state.expenseCategories.splice(idx, 1);
+                await saveState('Kategori dihapus');
+                drawCats();
+                renderActiveView();
+              });
+            });
+          }
+
+          drawCats();
+
+          document.getElementById('addCatForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const inp = document.getElementById('newCatInput');
+            const val = inp.value.trim();
+            if (!val) return;
+            if (!state.expenseCategories.includes(val)) {
+              state.expenseCategories.push(val);
+              await saveState('Kategori ditambahkan');
+              inp.value = '';
+              drawCats();
+              renderActiveView();
+            } else {
+              showToast('Kategori sudah ada', 'error');
+            }
+          });
+        },
+      });
+    }
+
+    // 4. QRIS SLIDE-UP SHEET PANEL
+    let qrisDraft = null;
+
+    function openQrisSheet() {
+      qrisDraft = { ...state.qris };
+      qrisZoomed = false;
+      const overlay = document.getElementById('qrisSheetOverlay');
+      overlay.classList.remove('hidden');
+      renderQrisDraftUI();
+      lucide.createIcons();
+    }
+
+    function closeQrisSheet() {
+      document.getElementById('qrisSheetOverlay').classList.add('hidden');
+      qrisZoomed = false;
+    }
+
+    function renderQrisDraftUI() {
+      const box = document.getElementById('qrisPreviewBox');
+      const zoomBtn = document.getElementById('qrisZoomBtn');
+      const delBtn = document.getElementById('qrisDeleteImgBtn');
+      const uploadLabel = document.getElementById('qrisUploadLabel');
+
+      document.getElementById('qrisOwnerInput').value = qrisDraft.ownerName || '';
+      document.getElementById('qrisStoreInput').value = qrisDraft.storeName || state.settings.storeName || 'FULZZ STORE';
+      document.getElementById('qrisWaInput').value = qrisDraft.whatsapp || '';
+
+      if (qrisDraft.imageData) {
+        uploadLabel.textContent = 'Ganti Gambar QRIS';
+        zoomBtn.disabled = false;
+        delBtn.disabled = false;
+        box.innerHTML = `
+          <div class="w-full flex flex-col items-center">
+            <div class="overflow-auto max-h-72 rounded-2xl border border-[#8B5CF6]/40 shadow-lg shadow-[#8B5CF6]/20 bg-white p-2">
+              <img
+                src="${qrisDraft.imageData}"
+                alt="QRIS ${escapeHTML(qrisDraft.storeName || 'Toko')}"
+                style="transform: scale(${qrisZoomed ? 1.45 : 1}); transform-origin: center;"
+                class="max-h-60 w-auto object-contain transition-transform duration-200 cursor-pointer"
+              />
+            </div>
+            <div class="mt-3 text-center">
+              <div class="text-sm font-extrabold text-white">${escapeHTML(qrisDraft.storeName || 'FULZZ STORE')}</div>
+              <div class="text-xs text-[#A78BFA]">a.n. ${escapeHTML(qrisDraft.ownerName || 'Pemilik QRIS')}</div>
+              ${qrisDraft.whatsapp ? `<div class="text-[11px] text-[#A1A1AA] mt-0.5">WA: ${escapeHTML(qrisDraft.whatsapp)}</div>` : ''}
+            </div>
+          </div>
+        `;
+      } else {
+        uploadLabel.textContent = 'Upload Gambar QRIS';
+        zoomBtn.disabled = true;
+        delBtn.disabled = true;
+        box.innerHTML = `
+          <div class="text-center py-6 px-4">
+            <div class="w-12 h-12 rounded-2xl bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 text-[#A78BFA] flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="qr-code" class="w-6 h-6"></i>
+            </div>
+            <p class="text-sm font-semibold text-white">Belum ada QRIS — silakan upload gambar QRIS Anda</p>
+            <p class="text-xs text-[#A1A1AA] mt-1">Gunakan gambar QRIS resmi milik toko Anda.</p>
+          </div>
+        `;
+      }
+      lucide.createIcons();
+    }
+
+    function bindQrisEvents() {
+      document.getElementById('qrisNavBtn').addEventListener('click', openQrisSheet);
+      document.getElementById('closeQrisBtn').addEventListener('click', closeQrisSheet);
+      document.getElementById('qrisSheetOverlay').addEventListener('click', (e) => {
+        if (e.target.id === 'qrisSheetOverlay') closeQrisSheet();
+      });
+
+      document.getElementById('qrisFileInput').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const dataUrl = await readFileAsDataURL(file);
+        if (dataUrl) {
+          qrisDraft.imageData = dataUrl;
+          renderQrisDraftUI();
+        }
+        e.target.value = '';
+      });
+
+      document.getElementById('qrisZoomBtn').addEventListener('click', () => {
+        qrisZoomed = !qrisZoomed;
+        renderQrisDraftUI();
+      });
+
+      document.getElementById('qrisDeleteImgBtn').addEventListener('click', () => {
+        qrisDraft.imageData = '';
+        qrisZoomed = false;
+        renderQrisDraftUI();
+      });
+
+      document.getElementById('qrisResetBtn').addEventListener('click', () => {
+        openConfirm({
+          title: 'Reset Pengaturan QRIS?',
+          message: 'Gambar QRIS dan informasi pemilik QRIS akan dikosongkan.',
+          onConfirm: async () => {
+            qrisDraft = {
+              imageData: '',
+              ownerName: '',
+              storeName: state.settings.storeName || 'FULZZ STORE',
+              whatsapp: '',
+            };
+            state.qris = { ...qrisDraft };
+            renderQrisDraftUI();
+            await saveState('QRIS berhasil direset');
+          },
+        });
+      });
+
+      document.getElementById('qrisForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        state.qris = {
+          imageData: qrisDraft.imageData || '',
+          ownerName: document.getElementById('qrisOwnerInput').value.trim(),
+          storeName: document.getElementById('qrisStoreInput').value.trim() || 'FULZZ STORE',
+          whatsapp: document.getElementById('qrisWaInput').value.trim(),
+        };
+        addActivity('Memperbarui data & gambar QRIS toko', 'order');
+        await saveState('Perubahan QRIS berhasil disimpan');
+        closeQrisSheet();
+      });
+    }
+
+    // 5. PROFILE & SETTINGS VIEW
+    function renderProfileHTML() {
+      const st = state.settings;
+      return `
+        <div class="space-y-4">
+          <form id="profileSettingsForm" class="glass-card card-pad p-4 sm:p-6 space-y-5">
+            <div>
+              <h3 class="text-lg font-extrabold text-white">Profil & Pengaturan Toko</h3>
+              <p class="text-xs text-[#A1A1AA]">Sesuaikan identitas FULZZ STORE, tampilan, dan preferensi sistem</p>
+            </div>
+
+            <!-- Profile Photo & Store Logo -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.08] flex items-center gap-3.5">
+                <div class="w-16 h-16 rounded-2xl bg-white/[0.06] border border-white/15 flex items-center justify-center overflow-hidden shrink-0">
+                  ${
+                    st.profilePhoto
+                      ? `<img src="${st.profilePhoto}" alt="Foto Profil" class="w-full h-full object-cover" />`
+                      : `<i data-lucide="user-round" class="w-7 h-7 text-[#A78BFA]"></i>`
+                  }
+                </div>
+                <div class="space-y-1.5">
+                  <div class="text-xs font-bold text-white">Foto Profil Admin</div>
+                  <div class="flex gap-2">
+                    <label class="btn-press glass-pill px-3 py-1.5 rounded-xl text-[11px] font-semibold text-[#A78BFA] cursor-pointer">
+                      <span>Ubah Foto</span>
+                      <input id="profilePhotoInput" type="file" accept="image/*" class="hidden" />
+                    </label>
+                    ${
+                      st.profilePhoto
+                        ? `<button type="button" id="removeProfilePhotoBtn" class="text-[11px] text-[#EF4444] cursor-pointer">Hapus</button>`
+                        : ''
+                    }
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.08] flex items-center gap-3.5">
+                <div class="w-16 h-16 rounded-2xl bg-white/[0.06] border border-white/15 flex items-center justify-center overflow-hidden shrink-0">
+                  ${
+                    st.storeLogo
+                      ? `<img src="${st.storeLogo}" alt="Logo Toko" class="w-full h-full object-cover" />`
+                      : `<i data-lucide="sparkles" class="w-7 h-7 text-[#A78BFA]"></i>`
+                  }
+                </div>
+                <div class="space-y-1.5">
+                  <div class="text-xs font-bold text-white">Logo Toko</div>
+                  <div class="flex gap-2">
+                    <label class="btn-press glass-pill px-3 py-1.5 rounded-xl text-[11px] font-semibold text-[#A78BFA] cursor-pointer">
+                      <span>Ubah Logo</span>
+                      <input id="storeLogoInput" type="file" accept="image/*" class="hidden" />
+                    </label>
+                    ${
+                      st.storeLogo
+                        ? `<button type="button" id="removeStoreLogoBtn" class="text-[11px] text-[#EF4444] cursor-pointer">Hapus</button>`
+                        : ''
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Store Identity Fields -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Nama Toko</label>
+                <input name="storeName" type="text" required value="${escapeHTML(st.storeName)}" class="glass-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Username Admin</label>
+                <input name="adminUsername" type="text" required value="${escapeHTML(st.adminUsername)}" class="glass-input" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Slogan Toko</label>
+              <input name="slogan" type="text" value="${escapeHTML(st.slogan)}" class="glass-input" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Deskripsi Toko</label>
+              <textarea name="description" rows="2" class="glass-input">${escapeHTML(st.description)}</textarea>
+            </div>
+
+            <!-- Accent Color & Display Preferences -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-white/[0.08]">
+              <div>
+                <label class="block text-xs font-semibold text-[#A1A1AA] mb-2">Warna Aksen</label>
+                <div class="flex flex-wrap gap-2">
+                  ${PRESET_ACCENTS.map((p) => {
+                    const active = st.accentPreset === p.id;
+                    return `
+                      <button type="button" data-accent="${p.id}" class="accent-choice btn-press px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 border cursor-pointer ${
+                        active ? 'border-white bg-white/10 text-white' : 'border-white/10 bg-white/[0.03] text-[#A1A1AA]'
+                      }">
+                        <span class="w-3.5 h-3.5 rounded-full" style="background:${p.primary}"></span>
+                        <span>${p.name}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                <label class="block text-xs font-semibold text-[#A1A1AA]">Preferensi Animasi & Tampilan</label>
+                <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] cursor-pointer">
+                  <span class="text-xs text-white">Animasi Halus & Transisi</span>
+                  <input id="prefAnimToggle" type="checkbox" ${st.animationsEnabled ? 'checked' : ''} class="w-4 h-4 accent-[#8B5CF6]" />
+                </label>
+                <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] cursor-pointer">
+                  <span class="text-xs text-white">Mode Tata Letak Ringkas</span>
+                  <input id="prefCompactToggle" type="checkbox" ${st.compactMode ? 'checked' : ''} class="w-4 h-4 accent-[#8B5CF6]" />
+                </label>
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="submit" class="btn-press btn-neon px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer">
+                <i data-lucide="save" class="w-4 h-4"></i>
+                <span>Simpan Pengaturan</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Backup, Restore, Export CSV & Reset -->
+          <div class="glass-card card-pad p-4 sm:p-6 space-y-4">
+            <div>
+              <h4 class="text-base font-bold text-white">Backup, Restore & Ekspor Data</h4>
+              <p class="text-xs text-[#A1A1AA]">Simpan cadangan JSON lengkap, pulihkan data, atau ekspor transaksi & pesanan ke CSV</p>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" id="backupJsonBtn" class="btn-press btn-neon px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Backup Data (JSON)</span>
+              </button>
+
+              <label class="btn-press glass-pill px-4 py-2.5 rounded-xl text-xs font-semibold text-white flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="upload-cloud" class="w-4 h-4 text-[#A78BFA]"></i>
+                <span>Restore Data (JSON)</span>
+                <input id="restoreJsonInput" type="file" accept="application/json,.json" class="hidden" />
+              </label>
+
+              <button type="button" id="exportCsvBtn" class="btn-press glass-pill px-4 py-2.5 rounded-xl text-xs font-semibold text-[#22C55E] border-[#22C55E]/30 flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                <span>Export Data ke CSV</span>
+              </button>
+
+              <button type="button" id="wipeAllDataBtn" class="btn-press px-4 py-2.5 rounded-xl text-xs font-bold bg-[#EF4444]/15 text-[#EF4444] border border-[#EF4444]/35 hover:bg-[#EF4444]/25 flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                <span>Hapus Semua Data</span>
+              </button>
+            </div>
+
+            <div class="pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs text-[#A1A1AA]">
+              <span>Versi Aplikasi: <strong class="text-white">${APP_VERSION}</strong></span>
+              <span>Penyimpanan: <strong class="text-[#A78BFA]">IndexedDB + LocalStorage</strong></span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindProfileEvents() {
+      let chosenAccent = state.settings.accentPreset;
+
+      document.querySelectorAll('.accent-choice').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          chosenAccent = btn.dataset.accent;
+          state.settings.accentPreset = chosenAccent;
+          applyThemeAndHeader();
+          document.querySelectorAll('.accent-choice').forEach((b) => {
+            const act = b.dataset.accent === chosenAccent;
+            b.className = `accent-choice btn-press px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 border cursor-pointer ${
+              act ? 'border-white bg-white/10 text-white' : 'border-white/10 bg-white/[0.03] text-[#A1A1AA]'
+            }`;
+          });
+        });
+      });
+
+      document.getElementById('profilePhotoInput')?.addEventListener('change', async (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        state.settings.profilePhoto = await readFileAsDataURL(f);
+        applyThemeAndHeader();
+        await saveState('Foto profil diperbarui');
+        renderActiveView();
+      });
+
+      document.getElementById('removeProfilePhotoBtn')?.addEventListener('click', async () => {
+        state.settings.profilePhoto = '';
+        applyThemeAndHeader();
+        await saveState('Foto profil dihapus');
+        renderActiveView();
+      });
+
+      document.getElementById('storeLogoInput')?.addEventListener('change', async (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        state.settings.storeLogo = await readFileAsDataURL(f);
+        applyThemeAndHeader();
+        await saveState('Logo toko diperbarui');
+        renderActiveView();
+      });
+
+      document.getElementById('removeStoreLogoBtn')?.addEventListener('click', async () => {
+        state.settings.storeLogo = '';
+        applyThemeAndHeader();
+        await saveState('Logo toko dihapus');
+        renderActiveView();
+      });
+
+      document.getElementById('profileSettingsForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        state.settings.storeName = String(fd.get('storeName') || '').trim() || 'FULZZ STORE';
+        state.settings.adminUsername = String(fd.get('adminUsername') || '').trim() || '@fulzzadmin';
+        state.settings.slogan = String(fd.get('slogan') || '').trim() || 'Smart Management. Premium Experience.';
+        state.settings.description = String(fd.get('description') || '').trim();
+        state.settings.accentPreset = chosenAccent;
+        state.settings.animationsEnabled = Boolean(document.getElementById('prefAnimToggle').checked);
+        state.settings.compactMode = Boolean(document.getElementById('prefCompactToggle').checked);
+
+        applyThemeAndHeader();
+        addActivity('Memperbarui profil & pengaturan toko', 'order');
+        await saveState('Pengaturan toko berhasil disimpan');
+        renderActiveView();
+      });
+
+      // Backup JSON
+      document.getElementById('backupJsonBtn')?.addEventListener('click', () => {
+        const payload = JSON.stringify({ exportedAt: new Date().toISOString(), version: APP_VERSION, data: state }, null, 2);
+        downloadBlob(payload, `fulzz-store-backup-${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
+        showToast('Backup JSON berhasil diunduh', 'success');
+      });
+
+      // Restore JSON
+      document.getElementById('restoreJsonInput')?.addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        e.target.value = '';
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          const candidate = parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+          state = mergeWithDefaults(candidate);
+          applyThemeAndHeader();
+          await saveState('Data berhasil dipulihkan dari backup');
+          renderActiveView();
+        } catch (_) {
+          showToast('File JSON tidak valid atau rusak', 'error');
+        }
+      });
+
+      // Export CSV (Transactions + Orders summary)
+      document.getElementById('exportCsvBtn')?.addEventListener('click', () => {
+        const rows = [
+          ['Tipe Data', 'ID', 'Tanggal', 'Judul / Layanan', 'Nama Pelanggan / Pihak', 'Kategori / Metode', 'Status', 'Nominal (Rp)', 'Catatan'],
+          ...state.transactions.map((t) => [
+            t.type === 'income' ? 'Pemasukan' : 'Pengeluaran',
+            t.id,
+            t.date || '',
+            t.title || '',
+            t.partyName || '',
+            t.categoryOrMethod || '',
+            t.paymentStatus || '',
+            t.amount || 0,
+            t.notes || '',
+          ]),
+          ...state.orders.map((o) => [
+            'Pesanan Joki',
+            o.id,
+            o.orderDate || '',
+            `${o.gameName} - ${o.serviceName}`,
+            o.customerName || '',
+            `${o.socialType} (${o.socialUsername})`,
+            o.status || '',
+            o.price || 0,
+            o.notes || '',
+          ]),
+        ];
+        const csvContent = rows
+          .map((r) => r.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+          .join('\n');
+        downloadBlob('\uFEFF' + csvContent, `fulzz-store-report-${new Date().toISOString().slice(0, 10)}.csv`, 'text/csv;charset=utf-8;');
+        showToast('Data berhasil diekspor ke CSV', 'success');
+      });
+
+      // Reset / Wipe all data with confirmation
+      document.getElementById('wipeAllDataBtn')?.addEventListener('click', () => {
+        openConfirm({
+          title: 'Hapus Semua Data Aplikasi?',
+          message: 'Seluruh pesanan, foto hasil joki, transaksi keuangan, dan QRIS akan dihapus dan dikembalikan ke awal.',
+          onConfirm: async () => {
+            state = createInitialState();
+            applyThemeAndHeader();
+            await saveState('Semua data telah direset ke awal');
+            renderActiveView();
+          },
+        });
+      });
+    }
+
+    // Shared UI Helpers
+    function renderStatusBadge(status) {
+      const map = {
+        Selesai: 'bg-[#22C55E]/20 text-[#4ADE80] border-[#22C55E]/35',
+        'Dalam proses': 'bg-[#8B5CF6]/20 text-[#A78BFA] border-[#8B5CF6]/35',
+        Menunggu: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
+        Dibatalkan: 'bg-[#EF4444]/20 text-[#F87171] border-[#EF4444]/35',
+      };
+      const cls = map[status] || 'bg-white/10 text-white border-white/15';
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${cls}">${escapeHTML(status)}</span>`;
+    }
+
+    function getSocialIconName(type) {
+      switch (type) {
+        case 'Instagram':
+          return 'instagram';
+        case 'TikTok':
+          return 'video';
+        case 'Facebook':
+          return 'share-2';
+        case 'Discord':
+          return 'gamepad-2';
+        case 'WhatsApp':
+          return 'message-circle';
+        default:
+          return 'globe';
+      }
+    }
+
+    function renderEmptyBox(iconName, text) {
+      return `
+        <div class="rounded-2xl bg-white/[0.02] border border-dashed border-white/12 p-8 text-center">
+          <div class="w-11 h-11 rounded-2xl bg-[#8B5CF6]/15 text-[#A78BFA] flex items-center justify-center mx-auto mb-2.5">
+            <i data-lucide="${iconName}" class="w-5 h-5"></i>
+          </div>
+          <p class="text-xs sm:text-sm text-[#A1A1AA]">${escapeHTML(text)}</p>
+        </div>
+      `;
+    }
+
+    function openModal({ title, bodyHTML, onMount }) {
+      const backdrop = document.getElementById('modalBackdrop');
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = bodyHTML;
+      backdrop.classList.remove('hidden');
+      lucide.createIcons();
+      if (typeof onMount === 'function') onMount();
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.add('hidden');
+      document.getElementById('modalBody').innerHTML = '';
+    }
+
+    function openConfirm({ title, message, onConfirm }) {
+      confirmCallback = onConfirm;
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      document.getElementById('confirmBackdrop').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeConfirm() {
+      confirmCallback = null;
+      document.getElementById('confirmBackdrop').classList.add('hidden');
+    }
+
+    function showToast(message, variant = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const isErr = variant === 'error';
+      toast.className = `pointer-events-auto modal-enter glass-card px-4 py-3 flex items-center gap-2.5 border ${
+        isErr ? 'border-[#EF4444]/40' : 'border-[#22C55E]/40'
+      }`;
+      toast.innerHTML = `
+        <span class="w-2.5 h-2.5 rounded-full shrink-0 ${isErr ? 'bg-[#EF4444]' : 'bg-[#22C55E]'}"></span>
+        <span class="text-xs sm:text-sm font-semibold text-white flex-1">${escapeHTML(message)}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 2600);
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve) => {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('Harap pilih file gambar yang valid', 'error');
+          resolve('');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = () => {
+          showToast('Gagal membaca file gambar', 'error');
+          resolve('');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function downloadBlob(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // Global Event Listeners & Boot
+    document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+    document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    });
+
+    document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirm);
+    document.getElementById('confirmOkBtn').addEventListener('click', async () => {
+      const cb = confirmCallback;
+      closeConfirm();
+      if (typeof cb === 'function') await cb();
+    });
+
+    document.getElementById('quickAddBtn').addEventListener('click', () => openOrderModal(null));
+    document.getElementById('headerProfileBtn').addEventListener('click', () => switchTab('profile'));
+
+    document.querySelectorAll('.nav-item[data-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    window.addEventListener('resize', () => {
+      updateLiquidNavIndicator();
+    });
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      state = await loadPersistedState();
+      applyThemeAndHeader();
+      setupSwipeNavigation();
+      bindQrisEvents();
+      switchTab('home');
+      requestAnimationFrame(() => updateLiquidNavIndicator());
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
